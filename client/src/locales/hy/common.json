@@ -364,6 +364,13 @@
     "newPasswordPlaceholder": "Մուտքագրեք ձեր նոր գաղտնաբառը",
     "confirmNewPasswordPlaceholder": "Կրկնեք ձեր նոր գաղտնաբառը"
   },
+
+
+  "buttonsText":{
+"edit":"Փոխել",
+"delete":"Ջնջել",
+"view":"Դիտել"
+},
   "dashboard": "Կառավարման վահանակ",
   "adminFood": "Սնունդ",
   "adminTravel": "Ճամփորդություն",

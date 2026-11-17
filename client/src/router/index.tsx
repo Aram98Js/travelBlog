@@ -29,6 +29,9 @@ import VerifyPhone from "../pages/VerifyPhone";
 import NotFound from "../pages/NotFound";
 import BlockedUsers from "../admin/pages/BlockedUsers";
 import PostDetails from "../pages/PostDetails";
+import RelaxDetails from "../pages/Details/RelaxDetails";
+import TravelDetail from "../pages/Details/TravelDetail";
+import FoodDetails from "../pages/Details/FoodDetails";
 
 
 
@@ -99,6 +102,18 @@ const router = createBrowserRouter([
       {
   path: "/posts/:category/:id",
   element: <PostDetails />
+},
+{
+  path:"/food/:id",
+  element: <FoodDetails />
+},
+{
+  path:"/travel/:id",
+  element: <TravelDetail/>
+},
+{
+  path:"/relax/:id",
+  element: <RelaxDetails />
 },
       {
         path:"*",

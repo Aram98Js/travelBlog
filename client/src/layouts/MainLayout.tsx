@@ -9,6 +9,7 @@ import ProfileDropdown from '../Ui/ProfileDropdown'
 import GuestDropdown from '../Ui/GuestDropdown'
 import { useNavigate } from 'react-router-dom'
 import ChatBot from '../Ui/ChatBot'
+import ClientInitialLoader from '../Components/ClientInitialLoader'
 
 
 
@@ -78,38 +79,80 @@ window.removeEventListener("userLogout",updateUser);
 
 },[]);
 
-useEffect(()=>{
-const getviolinData = async()=>{
- const token = localStorage.getItem("accessToken");
-
-console.log("ACCESS TOKEN:", token);
-
-const response = await fetch("http://localhost:3000/violationStatus", {
-  headers: {
-    Authorization: `Bearer ${token}`
-  }
-});
-
-const data = await response.json();
-
-console.log("STATUS:", response.status);
-
-setChatBlocked(data.blocked)
-
-  
-}
-
-getviolinData()
-},[])
 
 
-  const logOut = ()=>{
-      localStorage.removeItem("accessToken");
-      localStorage.removeItem("refreshToken");
-      localStorage.removeItem("user")
-    setUserData(null);
-    navigate("/login",{replace:true});
-  }
+useEffect(() => {
+  let controller: AbortController | null = null;
+
+  const getViolationData = async () => {
+    controller?.abort();
+
+    const currentController = new AbortController();
+    controller = currentController;
+
+    const token = localStorage.getItem("accessToken");
+
+    if (!token) {
+      setChatBlocked(false);
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        "http://localhost:3000/violationStatus",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`
+          },
+          signal: currentController.signal
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch violation status");
+      }
+
+      const data = await response.json();
+
+      if (!currentController.signal.aborted) {
+        setChatBlocked(data.blocked === true);
+      }
+    } catch (error) {
+      if (!currentController.signal.aborted) {
+        console.error("VIOLATION STATUS ERROR:", error);
+      }
+    }
+  };
+
+  getViolationData();
+
+  window.addEventListener("userLogin", getViolationData);
+  window.addEventListener("userLogout", getViolationData);
+
+  return () => {
+    controller?.abort();
+
+    window.removeEventListener("userLogin", getViolationData);
+    window.removeEventListener("userLogout", getViolationData);
+  };
+}, []);
+
+
+
+
+const logOut = () => {
+  localStorage.removeItem("accessToken");
+  localStorage.removeItem("refreshToken");
+  localStorage.removeItem("user");
+
+  setUserData(null);
+  setChatBlocked(false);
+  setHamburgerToggle(false);
+
+  window.dispatchEvent(new Event("userLogout"));
+
+  navigate("/login", { replace: true });
+};
 
   const login = ()=>{
     navigate("/login")
@@ -121,6 +164,7 @@ getviolinData()
   }
   return (
   <>
+<ClientInitialLoader>
 <ChatBot chatBlocked={chatBlocked}  onBlocked={() => setChatBlocked(true)}/>
   {userdata?(
 
@@ -140,6 +184,7 @@ getviolinData()
       <Outlet />
 
       <Footer />
+      </ClientInitialLoader>
   </>
   )
 }

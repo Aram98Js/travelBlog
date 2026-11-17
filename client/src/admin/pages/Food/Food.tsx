@@ -460,12 +460,15 @@ filtered.map((item)=>{
 
       <h3>{item.title}</h3>
 
-      <span className="rating">
+    <div className="ratingBlock">
+ <span className="rating">
         ⭐ {item.rating}
       </span>
       <span className="rating">
         💲 {item.price}
       </span>
+    </div>
+     
        
     </div>
 
@@ -489,25 +492,16 @@ filtered.map((item)=>{
 
     <div className="actions">
 
-      <Button
-        onClick={() => editFood(item)}
-        className="EditBtn"
-      >
-        Edit
+      <Button onClick={() => editFood(item)}  className="EditBtn">
+          {t("buttonsText.edit")}
       </Button>
 
-      <Button
-        onClick={() => deleteFood(item._id)}
-        className="DeleteBtn"
-      >
-        Delete
+      <Button onClick={() => deleteFood(item._id)} className="DeleteBtn">
+        {t("buttonsText.delete")}
       </Button>
 
-      <Button
-        onClick={() => openModal(item)}
-        className="ViewBtn"
-      >
-        View
+      <Button onClick={() => openModal(item)} className="ViewBtn">
+          {t("buttonsText.view")}
       </Button>
 
     </div>

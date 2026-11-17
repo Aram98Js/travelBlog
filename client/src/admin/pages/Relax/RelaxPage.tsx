@@ -14,6 +14,7 @@ const [image,setImage] = useState<File|null>(null)
 const [editingId,setEditingId] = useState<string|null>(null)
 const [searchInput,setSearchInput] = useState<string>("")
 const [loading,setLoading] = useState<boolean>(true);
+const {t} = useTranslation()
 const navigate = useNavigate()
 const handleChange = (
  e:React.ChangeEvent<HTMLInputElement>
@@ -244,7 +245,7 @@ formData.append("price",relaxForm.price.toString())
   }
 
   const fitered = relaxData.filter((item)=>item.title.toLowerCase().includes(searchInput.toLowerCase()))
-const {t} = useTranslation()
+
   return (
 
     <Fragment>
@@ -265,8 +266,8 @@ Admin Panel Page For Creating Relax Post
    
          <div className="relax-header">
            <div>
-             <h1>{t("adminTravelHeader")}</h1>
-             <p>{t("adminTravelParagraph")}</p>
+             <h1>{t("adminRelaxHeader")}</h1>
+             <p>{t("adminRelaxParagraph")}</p>
            </div>
    
           
@@ -432,25 +433,16 @@ fitered.map((item)=>{
 
     <div className="actions">
 
-      <Button
-        onClick={() => editRelax(item)}
-        className="EditBtn"
-      >
-        Edit
+      <Button onClick={() => editRelax(item)} className="EditBtn">
+        {t("buttonsText.edit")}
       </Button>
 
-      <Button
-        onClick={() => deleteRelaxPost(item._id)}
-        className="DeleteBtn"
-      >
-        Delete
+      <Button onClick={() => deleteRelaxPost(item._id)} className="DeleteBtn">
+        {t("buttonsText.delete")}
       </Button>
 
-      <Button
-        onClick={() => alert()}
-        className="ViewBtn"
-      >
-        View
+      <Button onClick={() => alert()} className="ViewBtn">
+        {t("buttonsText.view")}
       </Button>
 
     </div>

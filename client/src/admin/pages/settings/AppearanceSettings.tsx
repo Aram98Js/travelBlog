@@ -1,35 +1,82 @@
-import React, { useState } from 'react'
+import React, { useState} from 'react'
 import './appearanceSettings.scss'
 import { useTranslation } from 'react-i18next';
+import { useOutletContext } from "react-router-dom";
+import type { Dispatch, SetStateAction } from "react";
+
 export type Theme = "light"|"dark"|"system";
 
 
+type AppearanceContext = {
+  theme: Theme;
+  setTheme: Dispatch<SetStateAction<Theme>>;
+};
+
 const AppearanceSettings = () => {
-  const [theme,setTheme] = useState<Theme>("light")
+
+  const [saving, setSaving] = useState<boolean>(false);
+  const [message, setMessage] = useState<string>("");
+const { theme, setTheme } = useOutletContext<AppearanceContext>();
   const {t} = useTranslation()
-  const handleChangeTheme = (evt: React.ChangeEvent<HTMLInputElement>)=>{
-    setTheme(evt.target.value as Theme)
+const handleChangeTheme = (
+  evt: React.ChangeEvent<HTMLInputElement>
+) => {
+  const selectedTheme = evt.target.value as Theme;
+
+  setTheme(selectedTheme);
+};
+
+
+const saveAppearance = async (
+  evt: React.FormEvent<HTMLFormElement>
+) => {
+  evt.preventDefault();
+
+  const token = localStorage.getItem("data_token");
+
+  if (!token) {
+    setMessage("Admin token not found");
+    return;
   }
 
-const saveAppearance = async (evt:React.FormEvent<HTMLFormElement>)=>{
-  evt.preventDefault();
-const token = localStorage.getItem("data_token");
-const response = await fetch("http://localhost:3000/admin/settings",{
-  method:"PATCH",
-  headers:{
-    "Content-Type":"application/json",
-    Authorization: `Bearer ${token}`
-  },
-  body:JSON.stringify({
-    appearance:{
-      theme
-    }
-  })
-})
-const data = await response.json();
-console.log(data);
+  try {
+    setSaving(true);
+    setMessage("");
 
-}
+    const response = await fetch(
+      "http://localhost:3000/admin/settings",
+      {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          appearance: {
+            theme
+          }
+        })
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Failed to save appearance settings");
+    }
+
+    const data = await response.json();
+
+    console.log("APPEARANCE SAVED:", data);
+
+    setMessage("Appearance settings saved successfully");
+  } catch (error) {
+    console.error("SAVE APPEARANCE ERROR:", error);
+
+    setMessage("Failed to save appearance settings");
+  } finally {
+    setSaving(false);
+  }
+};
+
 
 
   return (
@@ -184,12 +231,14 @@ console.log(data);
         {/* Save */}
 
         <button
-          type="submit"
-          className="appearance-settings__save"
-        >
-          {t("saveChangeText")}
-        </button>
+  type="submit"
+  className="appearance-settings__save"
+  disabled={saving}
+>
+  {saving ? "Saving..." : t("saveChangeText")}
+</button>
 
+{message && (<p role="status">{message}</p>)}
       </form>
 
     </section>

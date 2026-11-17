@@ -13,14 +13,16 @@ import { Helmet } from "react-helmet-async"
 import Button from "../Components/Button"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 
-
+import Loading from "../Components/Loading";
 
 
 const Home = () => {
   const {t} = useTranslation()
 
 const [page, setPage] = useState(1);
+const [loading, setLoading] = useState<boolean>(true);
 const [posts, setPosts] = useState<Post[]>([]);
+const [error, setError] = useState<string | null>(null);
 const limit:number = 6
 
 const UrlData:DataURL[] = [
@@ -61,22 +63,51 @@ const patchLikeCount = async (id: string,path:string)=>{
   );
 }
 
-useEffect(()=>{
 
-const pagination = async()=>{
-const response = await fetch(`http://localhost:3000/pagination?page=${page}&limit=${limit}`);
-const data = await response.json();
-setPosts(data.paginationSlice);
-console.log("page:", page);
-console.log("posts length:", data.paginationSlice.length);
-console.log("limit:", limit);
-}
+useEffect(() => {
+  const controller = new AbortController();
 
+  const pagination = async () => {
+    try {
+      setLoading(true);
+      setError(null);
 
-pagination()
+      const response = await fetch(
+        `http://localhost:3000/pagination?page=${page}&limit=${limit}`,
+        {
+          signal: controller.signal
+        }
+      );
 
+      if (!response.ok) {
+        throw new Error("Failed to load posts");
+      }
 
-},[page])
+      const data = await response.json();
+
+      if (!controller.signal.aborted) {
+        setPosts(data.paginationSlice ?? []);
+      }
+
+    } catch (error) {
+      if (controller.signal.aborted) return;
+
+      console.error("PAGINATION ERROR:", error);
+      setError("Գրառումները բեռնել չհաջողվեց։");
+    } finally {
+      if (!controller.signal.aborted) {
+        setLoading(false);
+      }
+    }
+  };
+
+  pagination();
+
+  return () => {
+    controller.abort();
+  };
+}, [page]);
+
 
 
   return (
@@ -133,23 +164,43 @@ content="website"
              </div>
              
       </div>
+
 <div className="postBlock">
   <div className="paginationBlock">
-  <Button className="paginationBtn" disabled={page===1} onClick={()=>setPage(page - 1 )}><ChevronLeft /></Button>
-  <Button className="paginationBtn" disabled={posts.length<limit} onClick={()=>setPage(page + 1)}><ChevronRight /></Button>
-</div>
-{posts.map((item)=>{
-  return(
-    <PostCard 
-    key={item._id} 
-    post={item} 
-    likeFunc={patchLikeCount}
-    />
-  )
-    
-})}
+    <Button
+      className="paginationBtn"
+      disabled={page === 1 || loading}
+      onClick={() => setPage(prev => prev - 1)}
+    >
+      <ChevronLeft />
+    </Button>
 
+    <Button
+      className="paginationBtn"
+      disabled={loading || posts.length < limit}
+      onClick={() => setPage(prev => prev + 1)}
+    >
+      <ChevronRight />
+    </Button>
+  </div>
+
+  {loading ? (
+    <Loading fullScreen={false} />
+  ) : error ? (
+    <p role="alert" className="postsError">
+      {error}
+    </p>
+  ) : (
+    posts.map((item) => (
+      <PostCard
+        key={item._id}
+        post={item}
+        likeFunc={patchLikeCount}
+      />
+    ))
+  )}
 </div>
+
       
     </section>
 </Fragment>

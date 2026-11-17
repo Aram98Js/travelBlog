@@ -50,6 +50,9 @@ import { getReviewRouter, reviewRouter } from './routers/reviewRoutes.js';
 import getPostDetailRouter from './routers/getPostDetailsRoutes.js';
 import SavedPlace from './models/SavedPlace.js';
 import profileStatRouter from './routers/profileStatsRoute.js';
+import foodDetailsRouter from './routers/detailsRoute/foodDetailsRoute.js';
+import relaxDetailsRouter from './routers/detailsRoute/relaxDetailRoute.js';
+import travelDetailRouter from './routers/detailsRoute/travelDetailsRoute.js';
 
 dotenv.config();
 const app = express();
@@ -78,8 +81,9 @@ app.use(reviewRouter);
 app.use(getReviewRouter);
 app.use(getPostDetailRouter)
 app.use(profileStatRouter)
-
-
+app.use(foodDetailsRouter)
+app.use(relaxDetailsRouter)
+app.use(travelDetailRouter)
 
 app.use(natureRouter)
 app.use(weekendRouter)
@@ -1468,9 +1472,19 @@ app.post("/ai/check",optionalAuthMiddleware,async(req, res) => {
 
 
     const { message } = req.body;
-    const foods = await Food.find().select("title short_description description price rating location").lean();
-    const travels = await Travel.find().select("title short_description description price rating location").lean();
-    const relaxes = await Relax.find().select("title short_description description price rating location").lean();
+    const [foods, travels, relaxes] = await Promise.all([
+  Food.find()
+    .select("_id title short_description description image price rating location")
+    .lean(),
+
+  Travel.find()
+    .select("_id title short_description description image price rating location")
+    .lean(),
+
+  Relax.find()
+    .select("_id title short_description description image price rating location")
+    .lean()
+]);
     const response = await generateWithRetry({
       model: "gemini-3.5-flash-lite",
         config: {
@@ -1725,24 +1739,20 @@ User:
 
 եթե backend-ը իրականում չի կատարել այդ գործողությունը։
 
+
 ========================
 13. ՊԱՏԱՍԽԱՆԻ ՁԵՎԱՉԱՓ
 ========================
 
-Միշտ վերադարձիր ՄԻԱՅՆ այս JSON կառուցվածքով։
-
-{
-  "violation": true կամ false,
-  "message": "warning կամ սովորական պատասխան",
-  "result": "AI պատասխանը կամ null"
-}
+Միշտ վերադարձիր ՄԻԱՅՆ JSON։
 
 Եթե violation = true՝
 
 {
   "violation": true,
   "message": "warning",
-  "result": null
+  "result": null,
+  "postIds": []
 }
 
 Եթե violation = false՝
@@ -1750,10 +1760,32 @@ User:
 {
   "violation": false,
   "message": null,
-  "result": "սովորական AI պատասխան"
+  "result": "AI պատասխանը",
+  "postIds": [
+    {
+      "id": "իրական MongoDB _id",
+      "category": "food"
+    }
+  ]
 }
 
-Մի ավելացրու որևէ տեքստ JSON-ից դուրս։
+ԿԱՆՈՆՆԵՐ
+
+1. postIds-ը միշտ զանգված է։
+2. Եթե հարցը կապված չէ մեր հարթակի կոնկրետ
+   գրառումների հետ, վերադարձիր []։
+3. Եթե առաջարկում ես մեր հարթակի Food, Travel
+   կամ Relax գրառում, ավելացրու դրա իրական
+   _id-ն postIds զանգվածում։
+4. category-ն կարող է լինել միայն՝
+   "food", "travel", "relax"։
+5. ID-ները վերցրու միայն տրամադրված
+   database-ի տվյալներից։
+6. Երբեք մի հորինիր ID կամ գրառում։
+7. Եթե մի քանի համապատասխան գրառում կա,
+   կարող ես վերադարձնել մի քանի ID։
+8. Մի ավելացրու կրկնվող ID-ներ։
+9. Մի ավելացրու JSON-ից դուրս տեքստ։
 
 ========================
 14. ՊԱՏԱՍԽԱՆՆԵՐԻ ՈՃ
@@ -1784,10 +1816,7 @@ User:
 կարճ ասած ուղղորդես այդ հարցում մանրամասն։
 
 
-contents: 
-Դու մեր կայքի AI chatbot-ն ես։
 
-... քո մնացած rules-երը ...
 
 ===================================
 16. ՄԵՐ ՀԱՐԹԱԿԻ ԱՌԿԱ ՏՎՅԱԼՆԵՐԸ
@@ -1819,8 +1848,65 @@ ${JSON.stringify(relaxes)}
 Եթե կան մի քանի post-եր,
 կարող ես առաջարկել համապատասխան տարբերակները։
 
-Օգտատիրոջ հարցը՝
 
+===================================
+17. ՍԵՂՄՎՈՂ ԳՐԱՌՈՒՄՆԵՐ
+===================================
+
+Երբ օգտատերը հարցնում է մեր հարթակում
+առկա Food, Travel կամ Relax գրառումների
+մասին, վերադարձիր համապատասխան
+գրառումների իրական ID-ները postIds-ում։
+
+ԿԱՐԵՎՈՐ ԿԱՆՈՆՆԵՐ
+
+1. Յուրաքանչյուր առաջարկված գրառման համար
+   postIds-ում ավելացրու առանձին օբյեկտ։
+
+2. id-ն պետք է ճշգրտորեն համընկնի
+   database-ի համապատասխան գրառման _id-ի հետ։
+
+3. category-ն պետք է լինի միայն
+   "food", "travel" կամ "relax"։
+
+4. Եթե առաջարկում ես 5 գրառում,
+   postIds զանգվածում ավելացրու այդ
+   5 գրառումների իրական ID-ները։
+
+5. Երբեք մի հորինիր ID։
+
+6. Եթե հարցը չի վերաբերում կոնկրետ
+   գրառումներին, վերադարձիր "postIds": []։
+
+7. Եթե violation = true,
+   postIds-ը պարտադիր պետք է լինի []։
+
+ՕՐԻՆԱԿ
+
+Եթե FOOD տվյալներում կա՝
+
+{
+  "_id": "507f1f77bcf86cd799439011",
+  "title": "Tolma"
+}
+
+ապա համապատասխան առաջարկի դեպքում
+վերադարձիր՝
+
+{
+  "violation": false,
+  "message": null,
+  "result": "Մեր հարթակում առկա է Tolma ուտեստը։",
+  "postIds": [
+    {
+      "id": "507f1f77bcf86cd799439011",
+      "category": "food"
+    }
+  ]
+}
+
+Օրինակի ID-ն օգտագործիր միայն այն դեպքում,
+եթե այն իսկապես առկա է տրամադրված տվյալներում։
 
 ${message}
       `,
@@ -1829,8 +1915,68 @@ ${message}
 const text = response.text;
 const result = JSON.parse(text);
 
+console.log("========== GEMINI ==========");
+console.log("GEMINI RESULT:", result);
+console.log("POST IDS:", result.postIds);
+
+
+
+const availablePosts = new Map();
+
+const addPosts = (items, category) => {
+  for (const post of items) {
+    const id = String(post._id);
+
+    availablePosts.set(`${category}:${id}`, {
+      _id: id,
+      title: post.title,
+      short_description: post.short_description,
+      image: post.image || "",
+      category
+    });
+  }
+};
+
+addPosts(foods, "food");
+addPosts(travels, "travel");
+addPosts(relaxes, "relax");
+
+const selectedPosts = [];
+const seen = new Set();
+
+const requestedPosts = Array.isArray(result.postIds)
+  ? result.postIds
+  : [];
+
 let blocked = false;
 let violationCount = 0;
+
+if (result.violation !== true) {
+  for (const item of requestedPosts) {
+    if (!item || typeof item !== "object") continue;
+
+    const category = item.category;
+    const id = item.id;
+
+    if (
+      !["food", "travel", "relax"].includes(category) ||
+      typeof id !== "string"
+    ) {
+      continue;
+    }
+
+    const key = `${category}:${id}`;
+    const post = availablePosts.get(key);
+
+    if (!post || seen.has(key)) continue;
+
+    seen.add(key);
+    selectedPosts.push(post);
+
+    if (selectedPosts.length >= 6) break;
+  }
+}
+
 
 if (result.violation === true && req.user) {
   const user = await User.findById(req.user.id);
@@ -1873,14 +2019,27 @@ if (result.violation === true && req.user) {
   blocked = violationCount >= 3;
 }
 
+console.log("========== FINAL RESPONSE ==========");
+console.log("GEMINI POST IDS:", result.postIds);
+console.log("SELECTED POSTS:", selectedPosts);
+console.log("POSTS COUNT:", selectedPosts.length);
+
 return res.status(blocked ? 403 : 200).json({
+   debug: "NEW_CHATBOT_VERSION_2",
+
   violation: result.violation,
   violationCount,
   blocked,
+
   message: blocked
     ? "Դուք 3 անգամ խախտել եք կանոնները։ Ձեր մուտքը chatbot արգելափակված է։"
     : result.message,
-  result: blocked ? null : result.result
+
+  result: blocked ? null : result.result,
+
+  posts: blocked || result.violation === true
+    ? []
+    : selectedPosts
 });
 
   } catch (error) {

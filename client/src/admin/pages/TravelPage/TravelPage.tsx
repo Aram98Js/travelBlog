@@ -439,25 +439,22 @@ Admin Panel Page For Creating Travel Post
 
     <div className="actions">
 
-      <Button
-        onClick={() => editTravel(item)}
-        className="EditBtn"
-      >
-        Edit
+      <Button onClick={() => editTravel(item)} className="EditBtn">
+        {t("buttonsText.edit")}
       </Button>
 
       <Button
         onClick={() => deleteTravel(item._id)}
         className="DeleteBtn"
       >
-        Delete
+      {t("buttonsText.delete")}
       </Button>
 
       <Button
         onClick={() => alert()}
         className="ViewBtn"
       >
-        View
+        {t("buttonsText.view")}
       </Button>
 
     </div>

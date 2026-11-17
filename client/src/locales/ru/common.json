@@ -372,6 +372,14 @@
     "newPasswordPlaceholder": "Введите ваш новый пароль",
     "confirmNewPasswordPlaceholder": "Повторите ваш новый пароль"
   },
+
+"buttonsText":{
+"edit":"Изменить",
+"delete":"Удалить",
+"view":"Смотреть"
+},
+
+
   "dashboard": "Панель управления",
   "adminFood": "Еда",
   "adminTravel": "Путешествия",

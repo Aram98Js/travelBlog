@@ -369,6 +369,12 @@
     "newPasswordPlaceholder": "Enter your new password",
     "confirmNewPasswordPlaceholder": "Repeat your new password"
   },
+
+    "buttonsText":{
+"edit":"Edit",
+"delete":"Delete",
+"view":"View"
+},
   "dashboard": "Dashboard",
   "adminFood": "Food",
   "adminTravel": "Travel",

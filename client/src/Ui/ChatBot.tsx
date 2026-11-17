@@ -1,13 +1,29 @@
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import type { KeyboardEvent } from "react";
-import { MessageCircle, X, Send } from "lucide-react";
+import { Link } from "react-router-dom";
+import {
+  MessageCircle,
+  X,
+  Send,
+  ArrowUpRight
+} from "lucide-react";
+
 import "./ChatBot.scss";
+
+type ChatPost = {
+  _id: string;
+  title: string;
+  short_description?: string;
+  image?: string;
+  category: "food" | "travel" | "relax";
+};
 
 type Message = {
   id: number;
   text: string;
   sender: "user" | "bot";
+  posts?: ChatPost[];
 };
 
 type ChatBotProps = {
@@ -21,6 +37,7 @@ type ChatResponse = {
   blocked?: boolean;
   message?: string | null;
   result?: string | null;
+  posts?: ChatPost[];
 };
 
 const ChatBot = ({
@@ -31,6 +48,8 @@ const ChatBot = ({
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const messagesEndRef = useRef<HTMLDivElement | null>(null);
+
   const [messages, setMessages] = useState<Message[]>([
     {
       id: 1,
@@ -39,13 +58,26 @@ const ChatBot = ({
     }
   ]);
 
-  const addBotMessage = (text: string) => {
-    setMessages((prev) => [
+  useEffect(() => {
+    if (isOpen) {
+      messagesEndRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "end"
+      });
+    }
+  }, [messages, loading, isOpen]);
+
+  const addBotMessage = (
+    text: string,
+    posts: ChatPost[] = []
+  ) => {
+    setMessages(prev => [
       ...prev,
       {
         id: Date.now() + Math.random(),
         text,
-        sender: "bot"
+        sender: "bot",
+        posts
       }
     ]);
   };
@@ -57,7 +89,7 @@ const ChatBot = ({
 
     const currentMessage = message.trim();
 
-    setMessages((prev) => [
+    setMessages(prev => [
       ...prev,
       {
         id: Date.now() + Math.random(),
@@ -94,14 +126,12 @@ const ChatBot = ({
 
       console.log("CHAT RESPONSE:", data);
 
-      // Անմիջական բլոկավորում
       if (data.blocked === true) {
         onBlocked();
         setMessage("");
 
         addBotMessage(
-          data.message ||
-            "Դուք արգելափակված եք։"
+          data.message || "Դուք արգելափակված եք։"
         );
 
         return;
@@ -116,14 +146,15 @@ const ChatBot = ({
       if (data.violation === true) {
         addBotMessage(
           data.message ||
-            "Խնդրում ենք պահպանել հաղորդակցման կանոնները։"
+          "Խնդրում ենք պահպանել հաղորդակցման կանոնները։"
         );
 
         return;
       }
 
       addBotMessage(
-        data.result || "Պատասխան չի ստացվել։"
+        data.result || "Պատասխան չի ստացվել։",
+        Array.isArray(data.posts) ? data.posts : []
       );
     } catch (error) {
       console.error("CHAT ERROR:", error);
@@ -150,8 +181,10 @@ const ChatBot = ({
     <>
       {!isOpen && (
         <button
+          type="button"
           className="chat-button"
           onClick={() => setIsOpen(true)}
+          aria-label="Open chatbot"
         >
           <MessageCircle size={26} />
         </button>
@@ -174,21 +207,68 @@ const ChatBot = ({
             </div>
 
             <button
+              type="button"
               className="chatbot__close"
               onClick={() => setIsOpen(false)}
+              aria-label="Close chatbot"
             >
               <X size={20} />
             </button>
           </div>
 
           <div className="chatbot__messages">
-            {messages.map((msg) => (
+            {messages.map(msg => (
               <div
                 key={msg.id}
                 className={`message message--${msg.sender}`}
               >
                 <div className="message__bubble">
-                  {msg.text}
+                  <p className="message__text">
+                    {msg.text}
+                  </p>
+
+                  {msg.sender === "bot" &&
+                    msg.posts &&
+                    msg.posts.length > 0 && (
+                      <div className="chat-posts">
+                        {msg.posts.map(post => (
+                          <Link
+                            key={`${post.category}-${post._id}`}
+                            to={`/${post.category}/${post._id}`}
+                            className="chat-post-card"
+                            onClick={() => setIsOpen(false)}
+                          >
+                            {post.image && (
+                              <img
+                                src={post.image}
+                                alt={post.title}
+                                className="chat-post-card__image"
+                                loading="lazy"
+                              />
+                            )}
+
+                            <div className="chat-post-card__content">
+                              <span className="chat-post-card__category">
+                                {post.category}
+                              </span>
+
+                              <h4>{post.title}</h4>
+
+                              {post.short_description && (
+                                <p>
+                                  {post.short_description}
+                                </p>
+                              )}
+                            </div>
+
+                            <ArrowUpRight
+                              size={18}
+                              className="chat-post-card__arrow"
+                            />
+                          </Link>
+                        ))}
+                      </div>
+                    )}
                 </div>
               </div>
             ))}
@@ -200,6 +280,8 @@ const ChatBot = ({
                 </div>
               </div>
             )}
+
+            <div ref={messagesEndRef} />
           </div>
 
           <div className="chatbot__input">
@@ -211,7 +293,7 @@ const ChatBot = ({
                   : "Գրեք հաղորդագրություն..."
               }
               value={message}
-              onChange={(evt) =>
+              onChange={evt =>
                 setMessage(evt.target.value)
               }
               onKeyDown={handleKeyDown}
@@ -220,12 +302,13 @@ const ChatBot = ({
 
             <button
               type="button"
-              onClick={sendMessage}
+              onClick={() => void sendMessage()}
               disabled={
                 chatBlocked ||
                 loading ||
                 !message.trim()
               }
+              aria-label="Send message"
             >
               <Send size={19} />
             </button>
