@@ -134,9 +134,9 @@ if (evt.target.files) {
       </div>
 
       <div>
-        <h1>Profile</h1>
+        <h1>{t("profilePage.profileHeader")}</h1>
         <p>
-          Change your personal information
+         {t("profilePage.profilePageParagraph")}
         </p>
       </div>
 
@@ -149,7 +149,7 @@ if (evt.target.files) {
       <div className="input-group profile-image-group">
 
         <label htmlFor="profile-image">
-          Profile Image
+         {t("profilePage.profileImage")}
         </label>
 
         <div className="profile-image-wrapper">
@@ -193,7 +193,7 @@ if (evt.target.files) {
       <div className="input-group">
 
         <label htmlFor="username">
-          Username
+          {t("privacyPolicy.dataList.username")}
         </label>
 
         <input
@@ -211,7 +211,7 @@ if (evt.target.files) {
       <div className="input-group">
 
         <label htmlFor="email">
-          Email
+          {t("privacyPolicy.dataList.email")}
         </label>
 
         <input
@@ -224,12 +224,12 @@ if (evt.target.files) {
 
       </div>
 <div className="birthDateGroup">
-  <label>Ծննդյան ամսաթիվ</label>
+  <label>{t("birthDate")}</label>
 
   <div className="birthDateInputs">
     <input
       type="number"
-      placeholder="Օր"
+      placeholder={t("day")}
       min={1}
       max={31}
       value={formData.birthDate.day || ""}
@@ -246,7 +246,7 @@ if (evt.target.files) {
 
     <input
       type="number"
-      placeholder="Ամիս"
+      placeholder={t("months.first")}
       min={1}
       max={12}
       value={formData.birthDate.month || ""}
@@ -263,7 +263,7 @@ if (evt.target.files) {
 
     <input
       type="number"
-      placeholder="Տարի"
+      placeholder={t("year")}
       min={1900}
       max={new Date().getFullYear()}
       value={formData.birthDate.year || ""}
@@ -284,7 +284,7 @@ if (evt.target.files) {
         className="save-button"
         type="submit"
       >
-        Save Changes
+       {t("profilePage.saveProfileChange")} 
       </button>
 
     </form>

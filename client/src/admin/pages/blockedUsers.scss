@@ -15,6 +15,7 @@
         margin: 0 0 8px;
         font-size: 28px;
         font-weight: 700;
+        color: var(--admin-text)
     }
 
     p {
@@ -60,7 +61,7 @@
     width: 100%;
     min-width: 1000px;
     border-collapse: collapse;
-
+  background-color: var(--admin-bg);
     th,
     td {
         padding: 17px 18px;
@@ -71,15 +72,15 @@
     }
 
     th {
-        background: var(--table-header, #f7f7f7);
-        color: var(--secondary-text, #666);
+        background: var(--admin-bg, #f7f7f7);
+        color: var(--admin-text, #666);
         font-size: 12px;
         font-weight: 700;
         text-transform: uppercase;
     }
 
     td {
-        color: var(--text-color, #333);
+        color: var(--admin-text, #333);
     }
 
     tbody tr {

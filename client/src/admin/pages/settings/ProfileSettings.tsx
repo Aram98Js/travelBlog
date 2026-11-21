@@ -139,7 +139,7 @@ const ProfileSettings = () => {
 
 
   return (
-    <div className="profile-settings">
+    <div className="admin-profile-settings">
 
       <div className="profile-settings-header">
 

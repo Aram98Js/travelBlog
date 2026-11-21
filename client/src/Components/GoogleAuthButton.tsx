@@ -41,7 +41,7 @@ localStorage.setItem("user", JSON.stringify(data.user));
   };
 
   return (
-    <GoogleLogin
+    <GoogleLogin 
       onSuccess={(response) => {
         if (response.credential) {
           void handleSuccess(response.credential);

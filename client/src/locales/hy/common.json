@@ -124,6 +124,15 @@
     "light": "Լույս",
     "dark": "Մութ"
   },
+  "year":"Տարի",
+  "day":"Օր",
+
+  "profilePage":{
+"profileHeader":"Պրոֆիլ",
+"profilePageParagraph":"Փոխեք ձեր անձնական տվյալները",
+"profileImage":"Պրոֆիլի Նկար",
+"saveProfileChange":"Պահպանել"
+  },
   "settingsText": {
     "profileText": "Պրոֆիլ",
     "profileContent": "Անձնական տվյալների փոփոխություն",
@@ -198,6 +207,7 @@
       "notifications": "Ծանուցումների տրամադրման համար",
       "account": "Օգտատիրոջ հաշվի կառավարման համար"
     },
+  
     "storageList": {
       "accessToken": "accessToken",
       "refreshToken": "refreshToken",

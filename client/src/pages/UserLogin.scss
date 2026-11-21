@@ -22,7 +22,7 @@ background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url("/5bf
     top: 100px;
     .auth-card{
     width:470px;
-    background:white;
+    background: var(--bg-color);
     padding:40px;
     border-radius:15px;
     gap: 15px;
@@ -59,21 +59,22 @@ h2{
     display: flex;
     align-items: center;
     justify-content: center;
+    top: 8px;
     cursor: pointer;
     height: 46px;
     width: 45px;  
      border: 1px solid #dcdcdc;
  
       border-radius: 8px;
-      border-radius: 8px;
-      background: #fff;
+
+      background: var(--bg-color);
       color: #333;
 }
     label{
     display:block;
     margin-bottom:8px;
     font-size:14px;
-    color:#333;
+    color: var(--text-color);
     }
     input{
     width:100%;
@@ -82,6 +83,8 @@ h2{
     border-radius:8px;
     outline:none;
     font-size:15px;
+    background-color: var(--bg-input);
+    color: var(--text-color);
 &:focus{
     border-color:#0b4f6c;
 }
@@ -89,16 +92,17 @@ h2{
 }
 .inputBox{
 @include flexPos();
+    position: relative;
 gap: 15px;
 }
 }
 button{
     width:100%;
     padding:14px;
-    border:none;
+    border: 1px solid var(--border-color);
     border-radius:8px;
-    background:#0b4f6c;
-    color:white;
+    background: var(--bg-color);
+    color: var(--text-color);
     font-size:16px;
     cursor:pointer;
     transition:.3s;

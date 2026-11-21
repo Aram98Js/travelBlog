@@ -1,6 +1,7 @@
 .admin-settings {
   width: 100%;
   padding: 30px;
+  background: var(--admin-bg)
 }
 
 .settings-header {
@@ -21,8 +22,9 @@
 .settings-tabs {
   display: flex;
   gap: 5px;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--admin-border);
   margin-bottom: 30px;
+
 
   button {
     border: none;
@@ -30,12 +32,12 @@
     padding: 12px 20px;
     cursor: pointer;
     font-size: 15px;
-    color: #777;
+    color: var(--admin-text);
     position: relative;
     transition: 0.2s;
 
     &:hover {
-      color: #222;
+      color: var(--admin-text);
     }
 
     &.active {
@@ -58,4 +60,5 @@
 
 .settings-content {
   width: 100%;
+  background-color: var(--admin-bg)
 }

@@ -1,5 +1,5 @@
   import { useState } from "react";
-  import "./aiRelaxModal.scss";
+  import "./AiRelaxModal.scss";
   import Button from "../Button";
   import { getFamilyAdvice, getNatureAdvice, getSpaAdvice, getWeekendAdvice } from "../../api/relaxApi";
   import { SelectedTypes } from "../../enums/relaxAiRoute";

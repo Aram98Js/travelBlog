@@ -18,14 +18,15 @@
     z-index: 10;
 
       .toggleBtn{
-        border: none;
-        position: absolute;
-        left: -23px;
-        top: 45px;
-        cursor: pointer;
-        border-top-left-radius: 5px;
-        border-bottom-left-radius: 5px;
-        background-color: var(--card-bg);
+     border: none;
+    position: absolute;
+    left: -23px;
+    top: 45px;
+    cursor: pointer;
+    color: var(--text-color);
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+    background-color: var(--card-bg);
 
     }
     &.active{

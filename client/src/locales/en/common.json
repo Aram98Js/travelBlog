@@ -231,6 +231,14 @@
     "privacyPage": "Privacy Policy | Travel Notes",
     "verifyPage": "Verify Your Email | Travel Notes"
   },
+"year":"Year",
+"day":"Day",
+  "profilePage":{
+"profileHeader":"Profile",
+"saveProfileChange":"Save",
+"profilePageParagraph":"Change your personal information",
+"profileImage":"Profile image"
+  },
   "showPassword": "Show Password",
   "hidePassword": "Hide Password",
   "notificationHeeader": "Notification",

@@ -40,7 +40,7 @@
   width: 370px;
   height: 550px;
 
-  background: white;
+  background: var(--bg-color) ;
 
   border-radius: 18px;
 
@@ -137,7 +137,7 @@
 
     overflow-y: auto;
 
-    background: #f8fafc;
+    background: var(--bg-color);
 
     display: flex;
 
@@ -161,7 +161,7 @@
 
     gap: 8px;
 
-    background: white;
+    background: var(--bg-color,white);
 
     input {
 
@@ -174,9 +174,9 @@
       border-radius: 22px;
 
       padding: 0 16px;
-
+color: var(--text-color);
       outline: none;
-
+  background: var(--bg-color,white);
       font-size: 14px;
 
       &:focus {
@@ -248,9 +248,9 @@
 
     .message__bubble {
 
-      background: white;
+      background: var(--bg-color, white);
 
-      color: #334155;
+      color: var(--text-color, #334155) ;
 
       border: 1px solid #e2e8f0;
 
@@ -265,7 +265,7 @@
 
     .message__bubble {
 
-      background: #2563eb;
+      background:  #2563eb;
 
       color: white;
 

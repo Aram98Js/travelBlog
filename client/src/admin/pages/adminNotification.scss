@@ -32,22 +32,18 @@
     display: flex;
     align-items: center;
     gap: 16px;
-
     padding: 18px 20px;
-
-    background: #fff;
-    border: 1px solid #e5e5e5;
+    background: var(--admin-bg);
+    border: 1px solid var(--admin-border);
     border-radius: 12px;
-
     transition: 0.2s ease;
-
     &:hover {
       transform: translateY(-1px);
     }
 
     &--unread {
       border-left: 4px solid #333;
-      background: #fafafa;
+      background: var(--admin-bg);
     }
   }
 
@@ -79,6 +75,7 @@
 
     font-size: 15px;
     line-height: 1.5;
+ 
   }
 
 

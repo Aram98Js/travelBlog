@@ -20,7 +20,7 @@
 
   padding: 30px;
 
-  background: #fff;
+  background: var(--bg-color);
   border-radius: 20px;
 
   display: flex;
@@ -34,7 +34,7 @@
 
   border: none;
   background: transparent;
-
+color: var(--text-color);
   font-size: 28px;
   cursor: pointer;
 }
@@ -80,12 +80,14 @@
 
 .ai-message.user {
   align-self: flex-end;
-  background: #e8f0fe;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color)
 }
 
 .ai-message.bot {
   align-self: flex-start;
-  background: #f1f1f1;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color)
 }
 
 /* Input */
@@ -100,7 +102,7 @@
 
   border: 1px solid #ddd;
   border-radius: 12px;
-
+background: var(--bg-input);
   box-sizing: border-box;
 }
 

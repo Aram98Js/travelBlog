@@ -13,25 +13,19 @@
 
 .relax-ai-modal {
   position: relative;
-
   width: min(500px, 92%);
   height: 650px;
-
-  background: #fdfdf9;
-
+  background: var(--bg-color);
   border-radius: 22px;
-
   display: flex;
   flex-direction: column;
-
   overflow: hidden;
-
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
 }
 
 .relax-ai-close {
   position: absolute;
-
+color: var(--text-color);
   top: 15px;
   right: 18px;
 
@@ -129,11 +123,12 @@
 
   border-radius: 10px;
 
-  background: white;
+  background: var(--bg-color,white) ;
 
   cursor: pointer;
 
   transition: 0.2s;
+  color: var(--text-color);
 }
 
 .relax-options button:hover {
@@ -153,7 +148,7 @@
 .relax-message.user {
   align-self: flex-end;
 
-  background: #6f9272;
+  background: var(--bg-color,#6f9272);
 
   color: white;
 
@@ -163,7 +158,7 @@
 .relax-message.bot {
   align-self: flex-start;
 
-  background: #edf1ed;
+  background: var(--bg-color,#edf1ed) ;
 
   border-bottom-left-radius: 4px;
 }
@@ -175,6 +170,7 @@
 }
 
 .relax-ai-input textarea {
+   background: var(--bg-color) ;
   width: 100%;
   min-height: 70px;
 

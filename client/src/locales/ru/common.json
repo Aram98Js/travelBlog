@@ -239,6 +239,13 @@
     "privacyPage": "Политика Конфиденциальности| Travel Notes",
       "verifyPage": "Подтверждение электронной почты | Travel Notes"
   },
+
+  "profilePage":{
+"profileHeader":"Профиль",
+"profilePageParagraph":"Измените свои личные данные",
+"profileImage":"Аватвр Профилья",
+"saveProfileChange":"Сохранить"
+  },
   "showPassword": "Показать пароль",
   "hidePassword": "Скрывать пароль",
   "notificationHeeader": "Оповещение",
@@ -283,10 +290,13 @@
       "monthRequired": "Месяц обязателен",
       "yearRequired": "Год обязателен"
     },
+
     "genderRequired": "Пол обязателен",
     "invalidGender": "Неверно указан пол",
     "birthDateRequired": "Дата рождения обязательна"
   },
+  "day":"день",
+      "year":"Год",
     "relaxAi": {
     "natureMessage": "Я хочу отдохнуть на природе",
     "weekendMessage": "Я хочу отдохнуть на выходных",

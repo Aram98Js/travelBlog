@@ -10,6 +10,7 @@ import GuestDropdown from '../Ui/GuestDropdown'
 import { useNavigate } from 'react-router-dom'
 import ChatBot from '../Ui/ChatBot'
 import ClientInitialLoader from '../Components/ClientInitialLoader'
+import { useAutoLogout } from '../hooks/useAutoLogout'
 
 
 
@@ -28,6 +29,24 @@ type DataUser = {
 
 
 const MainLayout = () => {
+
+const getStoredUser = (): DataUser | null => {
+  const token = localStorage.getItem("accessToken");
+  const user = localStorage.getItem("user");
+
+  if (!token || !user) {
+    return null;
+  }
+
+  try {
+    return JSON.parse(user) as DataUser;
+  } catch {
+    return null;
+  }
+};
+
+
+
   const { i18n } = useTranslation();
   const [darkTheme, setDarkTheme] = useState<boolean>(() => {
     const saved = localStorage.getItem("theme");
@@ -43,11 +62,9 @@ const MainLayout = () => {
   const [hamburgerToggle,setHamburgerToggle] = useState<boolean>(false)
 const [chatBlocked,setChatBlocked] = useState<boolean>(false);
 
- const [userdata,setUserData] = useState<DataUser |null>(()=>{
-const user = localStorage.getItem("user");
-
-return user ? JSON.parse(user) : null;
-  });
+const [userdata, setUserData] = useState<DataUser | null>(
+  getStoredUser
+);
 
 const navigate = useNavigate()
 const changeLang = (lang:string)=>{
@@ -58,26 +75,19 @@ const changeLang = (lang:string)=>{
 
 
 
-  useEffect(()=>{
-const updateUser = ()=>{
-const user = localStorage.getItem("user");
-setUserData(
-    user ? JSON.parse(user) : null
-);
-};
+useEffect(() => {
+  const updateUser = () => {
+    setUserData(getStoredUser());
+  };
 
+  window.addEventListener("userLogin", updateUser);
+  window.addEventListener("userLogout", updateUser);
 
-window.addEventListener("userLogin",updateUser);
-window.addEventListener("userLogout", updateUser);
-console.log("HEADER USER:", userdata);
-console.log("HEADER IMAGE:", userdata?.image);
-
-return ()=>{
-window.removeEventListener("userLogin",updateUser);
-window.removeEventListener("userLogout",updateUser);
-}
-
-},[]);
+  return () => {
+    window.removeEventListener("userLogin", updateUser);
+    window.removeEventListener("userLogout", updateUser);
+  };
+}, []);
 
 
 
@@ -143,6 +153,7 @@ useEffect(() => {
 const logOut = () => {
   localStorage.removeItem("accessToken");
   localStorage.removeItem("refreshToken");
+  localStorage.removeItem("lastActivity");
   localStorage.removeItem("user");
 
   setUserData(null);
@@ -162,6 +173,8 @@ const logOut = () => {
   const handleToggle = ()=>{
     setHamburgerToggle(prev => !prev)
   }
+
+  useAutoLogout()
   return (
   <>
 <ClientInitialLoader>

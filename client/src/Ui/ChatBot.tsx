@@ -9,7 +9,7 @@ import {
   ArrowUpRight
 } from "lucide-react";
 
-import "./ChatBot.scss";
+import "./chatbot.scss";
 
 type ChatPost = {
   _id: string;
