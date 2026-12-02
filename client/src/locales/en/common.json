@@ -294,6 +294,27 @@
     }
   },
 
+"myBooking":{
+  "bookingHeadingOne":"YOUR JOURNEY",
+  "bookingHeadingTwo":"My Bookings",
+  "bookingParagraph":"Manage and track all your reservations in one place.",
+  "bookingTotal":"Total bookings",
+     "cancelBooking":"Cancel Booking",
+     "bookingPeople":"People",
+     "bookingDate":"Date",
+     "bookingPhone":"Phone",
+     "bookingAddress":"Address",
+     "bookingTotalPrice":"Total Price",
+
+  "pending":"Pending",
+  "confirmed":"Confirmed",
+  "rejected":"Rejected",
+  "completed":"Completed",
+  "cancelled":"Canceled",
+  "all":"All"
+ 
+},
+
 
  "relaxAi": {
     "natureMessage": "I want a nature escape",

@@ -262,7 +262,7 @@ Admin Panel Page For Creating Relax Post
 "
 />
     </Helmet>
-    <section className="relax">
+    <section className="adminRelax">
    
          <div className="relax-header">
            <div>

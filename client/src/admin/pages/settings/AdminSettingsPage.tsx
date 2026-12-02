@@ -1,5 +1,5 @@
 import { Fragment, useState } from "react";
-import "./AdminSettingsPage.scss";
+import "./adminSettingsPage.scss";
 
 import ProfileSettings from "./ProfileSettings";
 import SecuritySettings from "./SecuritySettings";
@@ -40,13 +40,13 @@ const AdminSettingsPage = () => {
   </Helmet>
  <div className="admin-settings">
 
-      <div className="settings-header">
+      <div className="admin-settings-header">
         <h1>{t("adminSettings")}</h1>
         <p>{t("adminSettingParagraph")}</p>
       </div>
 
 
-      <div className="settings-tabs">
+      <div className="admin-settings-tabs">
 
         <Button
           className={activeTab === "profile" ? "active" : ""}

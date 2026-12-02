@@ -4,7 +4,7 @@
     max-width: 700px;
     margin: 40px auto;
     padding: 30px;
-    background: #ffffff;
+    background: var(--bg-color);
     border-radius: 20px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
     top: 70px;
@@ -12,17 +12,18 @@
   &__header {
     margin-bottom: 30px;
 
+
     h2 {
       margin: 0 0 8px;
       font-size: 28px;
       font-weight: 700;
-      color: #222;
+      color:  var(--text-color);
     }
 
     p {
       margin: 0;
       font-size: 15px;
-      color: #777;
+       color:  var(--text-color);
     }
   }
 
@@ -40,7 +41,7 @@
     label {
       font-size: 14px;
       font-weight: 600;
-      color: #333;
+        color:  var(--text-color);
     }
 
     input {

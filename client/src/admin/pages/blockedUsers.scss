@@ -86,9 +86,7 @@
     tbody tr {
         transition: background-color 0.2s ease;
 
-        &:hover {
-            background: var(--hover-background, #fafafa);
-        }
+      
 
         &:last-child td {
             border-bottom: none;

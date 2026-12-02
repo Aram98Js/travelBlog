@@ -4,12 +4,13 @@
   background: var(--admin-bg)
 }
 
-.settings-header {
+.admin-settings-header {
   margin-bottom: 30px;
 
   h1 {
     margin: 0 0 8px;
     font-size: 30px;
+    color: var(--admin-text)
   }
 
   p {
@@ -19,11 +20,12 @@
 }
 
 
-.settings-tabs {
+.admin-settings-tabs{
   display: flex;
   gap: 5px;
   border-bottom: 1px solid var(--admin-border);
   margin-bottom: 30px;
+  color: var(--admin-text);
 
 
   button {
@@ -41,8 +43,9 @@
     }
 
     &.active {
-      color: #222;
+      color: var(--admin-text);
       font-weight: 600;
+      
 
       &::after {
         content: "";
@@ -51,7 +54,7 @@
         left: 0;
         width: 100%;
         height: 2px;
-        background: #222;
+       
       }
     }
   }

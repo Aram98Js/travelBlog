@@ -6,7 +6,7 @@ const adminFetch = async(
 )=>{
     const token = localStorage.getItem("data_token");
     const response = await fetch(url,{
-      
+      ...option,
         headers:{
             "Content-Type": "application/json",
             ...option.headers,

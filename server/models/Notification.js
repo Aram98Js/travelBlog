@@ -14,10 +14,13 @@ const notificationSchema = new mongoose.Schema(
       ref: "User",
       required: true
     },
-
+   booking: {
+  type: mongoose.Schema.Types.ObjectId,
+  ref: "Booking"
+},
     postType: {
       type: String,
-      enum: ["Food", "Travel", "Relax", "user"],
+      enum: ["Food", "Travel", "Relax", "user","Booking"],
       required: true
     },
 
@@ -33,19 +36,20 @@ const notificationSchema = new mongoose.Schema(
 
     type: {
       type: String,
-      enum: ["like", "comment", "admin", "system"],
+      enum: ["like", "comment", "admin", "system", "booking_created","booking_cancelled"],
       required: true
-    }
+    },
+ 
   },
   {
     timestamps: true
   }
 );
 
-const notificationModel = mongoose.model(
+const NotificationModel = mongoose.model(
   "notification",
   notificationSchema
 );
 
-export default notificationModel;
+export default NotificationModel;
 

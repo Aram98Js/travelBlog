@@ -33,6 +33,9 @@ import RelaxDetails from "../pages/Details/RelaxDetails";
 import TravelDetail from "../pages/Details/TravelDetail";
 import FoodDetails from "../pages/Details/FoodDetails";
 
+import MyBookingsRoute from "../pages/MyBookings/MyboogingRoute";
+import AdminBookings from "../admin/pages/AdminBooking";
+
 
 
 const router = createBrowserRouter([
@@ -115,6 +118,10 @@ const router = createBrowserRouter([
   path:"/relax/:id",
   element: <RelaxDetails />
 },
+{
+  path:"/my_bookings",
+  element: <MyBookingsRoute />
+},
       {
         path:"*",
         element: <NotFound />
@@ -166,6 +173,11 @@ const router = createBrowserRouter([
       {
         path:"violationUsers",
         element: <BlockedUsers/>
+      },
+      {
+        
+  path:"/admin/bookings",
+  element:<AdminBookings />
       }
   
     ]

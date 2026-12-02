@@ -334,6 +334,28 @@
 "sendRating":"Ուղարկել գնահատականը"
 },
 
+
+"myBooking":{
+  "bookingHeadingOne":"ՁԵՐ ՃԱՆԱՊԱՐՀՈՐԴՈՒԹՅՈՒՆԸ",
+  "bookingHeadingTwo":"Իմ ամրագրումները",
+  "bookingParagraph":"Կառավարեք և հետևեք ձեր բոլոր ամրագրումներին մեկ տեղում։",
+  "bookingTotal":"Ընդհանուր ամրագրումներ",
+     "cancelBooking":"Չեղարկել ամրագրումը",
+     "bookingPeople":"Մարդիկ",
+     "bookingDate":"Ամսաթիվ",
+     "bookingPhone":"Հեռախոսահամար",
+     "bookingAddress":"Հասցե",
+     "bookingTotalPrice":"Ընդհանուր Գումար",
+
+  "pending":"Սպասում",
+  "confirmed":"Հաստատված",
+  "rejected":"Մերժված",
+  "completed":"Ավարտված",
+  "cancelled":"Չեղարկված",
+  "all":"Բոլորը"
+ 
+},
+
   "postDetailsSEO": {
     "title": "{{title}} | Ճանապարհորդություն, սնունդ և հանգիստ",
     "description": "Բացահայտեք {{title}}։ Ծանոթացեք մանրամասն տեղեկություններին, այցելուների գնահատականներին և օգտակար խորհուրդներին։",

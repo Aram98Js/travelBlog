@@ -256,7 +256,7 @@ Admin Panel Page For Creating Travel Post
 "
 />
     </Helmet>
-<section className="travel">
+<section className="adminTravel">
 
       <div className="travel-header">
         <div>

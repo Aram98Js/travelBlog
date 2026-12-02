@@ -10,8 +10,10 @@ import { Fragment, useEffect, useState } from 'react'
 import "./notification.scss"
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
+
 const Notifications = () => {
   const {t} = useTranslation()
+
 const[notificationData,setNotificationData] = useState<Notification[]>([]);
 useEffect(()=>{
 const  getNotification = async ()=>{
@@ -27,6 +29,9 @@ const  getNotification = async ()=>{
 }
 getNotification()
 },[])
+
+
+
   return (
 
     <Fragment>

@@ -314,7 +314,7 @@ Admin Panel Page For Creating Food Post
     </Helmet>
 
 
-    <section className="food">
+    <section className="adminFood">
 
       <div className="food-header">
         <div>

@@ -15,10 +15,12 @@ import {
   Globe,
 
   ChevronLeft,
-  Save
+  Save,
+  CalendarCheck
 } from 'lucide-react'
 import Button from '../Components/Button'
 import { useNavigate } from 'react-router-dom'
+import CurrencySelector from '../Components/CurrencySelector/CurrencySelector'
 interface ProfileData {
   darkTheme: boolean
   changeTheme: () => void
@@ -145,7 +147,7 @@ const ProfileDropdown = ({user_data, logOutFunc, changeLangFunc, darkTheme, chan
 
 
 
-
+   
 
         </div>
 
@@ -157,6 +159,18 @@ const ProfileDropdown = ({user_data, logOutFunc, changeLangFunc, darkTheme, chan
 
           <Link className='settingLink' to="/settings">
             {t("settingText")}
+          </Link>
+
+
+
+        </div>
+
+        <div className="menu-item">
+
+          <CalendarCheck />
+
+          <Link className='BookingLink' to="/my_bookings">
+           {t("myBooking.bookingHeadingTwo")}
           </Link>
 
 
@@ -220,7 +234,7 @@ const ProfileDropdown = ({user_data, logOutFunc, changeLangFunc, darkTheme, chan
 
         </div>
 
-
+<CurrencySelector />
 
         <div onClick={logOutFunc} className="menu-item logout">
 

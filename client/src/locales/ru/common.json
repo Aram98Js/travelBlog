@@ -328,7 +328,26 @@
     "ResendCodeTwo":"Отправить код",
     "second":"сек"
 },
+"myBooking":{
+  "bookingHeadingOne":"ВАШЕ ПУТЕШЕСТВИЕ",
+  "bookingHeadingTwo":"Мои бронирования",
+  "bookingParagraph":"Управляйте всеми своими бронированиями и отслеживайте их в одном месте.",
+  "bookingTotal":"Всего бронирований",
+     "cancelBooking":"Отменить бронирование",
+     "bookingPeople":"Члены группы",
+     "bookingDate":"Дата",
+     "bookingPhone":"Телефон",
+     "bookingAddress":"Адрес",
+     "bookingTotalPrice":"Общая стоимость",
 
+  "pending":"Ожидающие",
+  "confirmed":"Подтвержденные",
+  "rejected":"Отклоненные",
+  "completed":"Завершенные",
+  "cancelled":"Отмененные",
+  "all":"Все"
+ 
+},
 "postDetails":{
 "Price":"Цена",
 "Description":"Описание",

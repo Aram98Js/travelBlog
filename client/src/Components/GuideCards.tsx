@@ -3,9 +3,11 @@ import "./guideCards.scss";
 import Button from "./Button";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import BookingModal from "./BookingModal";
 
-
-interface GuideCardProps {
+import useCurrency from "../hooks/useCurrency";
+import formatPrice from "../utils/formatPrice";
+export  interface GuideCardProps {
      id:string
     image:string;
     title:string;
@@ -21,6 +23,7 @@ interface GuideCardProps {
     isPopular?:boolean;
 
 }
+
 
 
 const GuideCards = ({
@@ -41,8 +44,11 @@ const GuideCards = ({
 
 }:GuideCardProps)=>{
 const [isSave, setIsSave] = useState<boolean>(false);
+const [isModalOpen,setIsModalOpen] = useState<boolean>(false)
+const [selectedCard,setSelectedCard] = useState<GuideCardProps|null>(null)
 const {t} = useTranslation();
 const navigate = useNavigate();
+  const { currency, rates } = useCurrency();
 const actionSaveData = async (category:string, id:string)=>{
 
 const token = localStorage.getItem("accessToken")
@@ -65,6 +71,34 @@ const handleReadGuide = ()=>{
     navigate(`/posts/${category.toLowerCase()}/${id}`)
 }
 
+const buttonText = {
+    Food: "Order Now",
+    Relax: "Booking Now",
+    Travel: "Booking Now"
+}
+
+const cardData: GuideCardProps = {
+    id,
+  image,
+  title,
+  category,
+  description,
+  city,
+  country,
+  rating,
+  views,
+  likes,
+  price,
+  isNew,
+  isPopular  
+} 
+
+const handleBooking = (card: GuideCardProps) => {
+  setSelectedCard(card);
+  setIsModalOpen(true);
+};
+
+
 const handleChangeSave = (id: string)=>{
     setIsSave(true)
 const savedPosts = JSON.parse(
@@ -76,6 +110,9 @@ if (!savedPosts.includes(id)) {
 }
 }
 return (
+
+    <>
+    
 <div  className="guide-card">
     <div className="guide-card-image">
         <img 
@@ -118,7 +155,7 @@ return (
             {description}
         </p>
         <p>
-            {price}
+            {formatPrice(price,currency,rates)}
         </p>
         <div className="card-footer">
             <div className="stats">
@@ -130,12 +167,27 @@ return (
                 </span>
 
             </div>
+<div className="buttonsBlock">
+  <Button onClick={()=>handleBooking(cardData)} className="OrderBtn">
+                {buttonText[category as keyof typeof buttonText]}
+            </Button>
             <Button onClick = {handleReadGuide} className="read-btn">
                {t("ViewDetails")}
             </Button>
+</div>
+          
         </div>
     </div>
+ 
 </div>
+   {isModalOpen && (
+  <BookingModal
+    selectedCard={selectedCard}
+    isOpen={isModalOpen}
+    onClose={() => setIsModalOpen(false)}
+  />
+)}
+    </>
 
 )
 

@@ -53,6 +53,11 @@ import profileStatRouter from './routers/profileStatsRoute.js';
 import foodDetailsRouter from './routers/detailsRoute/foodDetailsRoute.js';
 import relaxDetailsRouter from './routers/detailsRoute/relaxDetailRoute.js';
 import travelDetailRouter from './routers/detailsRoute/travelDetailsRoute.js';
+import bookingRouter from './routers/bookingRoute.js';
+import getBookingRouter from './routers/getBookingRoute.js';
+import cancelBookingRouter from './routers/cancelBookingRoute.js';
+import readNotificationRouter from './routers/readNotificationRoute.js';
+import { adminBookingRouter, adminBookingStatusRouter } from './routers/adminBookingRoute.js';
 
 dotenv.config();
 const app = express();
@@ -84,12 +89,17 @@ app.use(profileStatRouter)
 app.use(foodDetailsRouter)
 app.use(relaxDetailsRouter)
 app.use(travelDetailRouter)
-
+app.use(bookingRouter)
+app.use(getBookingRouter)
 app.use(natureRouter)
 app.use(weekendRouter)
 app.use(spaRouter)
 app.use(familyRouter)
 app.use(googleAouthRouter)
+app.use(cancelBookingRouter)
+app.use(readNotificationRouter)
+app.use(adminBookingRouter)
+app.use(adminBookingStatusRouter)
 
 
 //mongoose connection
@@ -1387,9 +1397,10 @@ app.get("/admin/notification",adminMiddleware,async(req,res)=>{
     const skip = (page - 1) * limit;
     const notification = await NotificationModel.find({
       user: req.user.id,
-      type: { $in: ["like", "comment"] }
+      type: { $in: ["like", "comment", "booking_created","booking_cancelled"] }
     })
     .populate("sender","username image")
+    .populate("booking")
     .sort({createdAt: -1})
     .skip(skip)
     .limit(limit);
@@ -1397,7 +1408,15 @@ app.get("/admin/notification",adminMiddleware,async(req,res)=>{
     const total = await NotificationModel.countDocuments(
       {
   user: req.user.id,
-      type: "admin"
+     
+      type: {
+        $in: [
+            "like",
+            "comment",
+            "booking_created",
+            "booking_cancelled"
+        ]
+    }
       }
     
     )

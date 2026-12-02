@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import "./ProfileSettings.scss";
+import "./profileSettings.scss";
 import { useNavigate } from "react-router-dom";
 import adminFetch from "../../adminFetch";
 import { useTranslation } from "react-i18next";

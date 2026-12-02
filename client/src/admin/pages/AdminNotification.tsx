@@ -4,24 +4,33 @@ import { useTranslation } from "react-i18next";
 import adminFetch from "../adminFetch";
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-type Notification = {
+import Button from "../../Components/Button";
+interface Notification {
   _id: string;
-
   user: string;
-
   sender: {
     _id: string;
     username: string;
     image: string;
+  } | null;
+  booking?: {
+    _id: string;
+    category: string;
+    status: string;
+    totalPrice: number;
+    date: string;
+    contactName: string;
+      endDate: string;
+peopleCount: number;
+quantity: number
   };
-  postType: "Food" | "Travel" | "Relax";
-  type: "like" | "comment";
+  postType: string;
   message: string;
-
   isRead: boolean;
-
+  type: string;
   createdAt: string;
-};
+
+}
 
 const AdminNotification = () => {
   const {t} = useTranslation();
@@ -81,6 +90,26 @@ const data = await response.json();
     );
   }
 
+  const markAsRed = async(id: string)=>{
+  
+  
+    try {
+      const response = await adminFetch(`http://localhost:3000/admin/notification/${id}/read`,navigate,{
+    method:"PATCH",
+  }) 
+  if(!response) return;
+  if(response.ok){
+    setNotifications((prev)=>
+      prev.map((notification)=>
+        notification._id === id? { ...notification, isRead: true } : notification
+      )
+    )
+  }
+    } catch (error) {
+        console.log(error);
+    }
+  
+  }
 
   return (
     <Fragment>
@@ -149,11 +178,11 @@ const data = await response.json();
 
           <div
             key={notification._id}
-            className={`admin-notification__item ${
-              !notification.isRead
-                ? "admin-notification__item--unread"
-                : ""
-            }`}
+          className={`admin-notification__item
+  ${!notification.isRead ? "admin-notification__item--unread" : ""}
+  ${notification.type === "booking_created" ? "admin-notification__item--booking" : ""}
+  ${notification.type === "booking_cancelled" ? "admin-notification__item--cancelled" : ""}
+`}
           >
 
             <div className="admin-notification__icon">
@@ -162,12 +191,31 @@ const data = await response.json();
 
 
             <div className="admin-notification__content">
-               <h3>{notification?.sender?.username}</h3>
+               <h3>{notification?.sender?.username || "Unknown User"}</h3>
               <p className="admin-notification__message">
 
                 {notification.message}
               </p>
+{["booking_created", "booking_cancelled"].includes(notification.type) &&
+  notification.booking && (
+<div className="admin-notification__booking">
+  <p>Category: {notification.booking.category}</p>
+  <p>Status: {notification.booking.status}</p>
+  <p>Contact: {notification.booking.contactName}</p>
+  <p>Total Price: {notification.booking.totalPrice}</p>
 
+  <p>
+    Date: {new Date(notification.booking.date).toLocaleDateString()}
+  </p>
+
+  <p>
+    End date: {new Date(notification.booking.endDate).toLocaleDateString()}
+  </p>
+
+  <p>People: {notification.booking.peopleCount}</p>
+  <p>Quantity: {notification.booking.quantity}</p>
+</div>
+)}
               <span className="admin-notification__date">
                 {new Date(
                   notification.createdAt
@@ -175,13 +223,20 @@ const data = await response.json();
               </span>
 
             </div>
+{!notification.isRead && (
+  <div className="admin-notification__actions">
+    <span className="admin-notification__badge">
+      New
+    </span>
 
-
-            {!notification.isRead && (
-              <span className="admin-notification__badge">
-                New
-              </span>
-            )}
+    <Button className="MarkBtn"
+      type="button"
+      onClick={() => markAsRed(notification._id)}
+    >
+      Mark as Read
+    </Button>
+  </div>
+)}
 
           </div>
 

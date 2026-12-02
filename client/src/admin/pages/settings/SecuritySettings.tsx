@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import './securitySettings.scss'
+import './securityAdminSettings.scss'
 import { useTranslation } from 'react-i18next'
 type AdminPasswordChange = {
     currentPassword: string,
