@@ -20,7 +20,7 @@ const socialData:DataSocial[] =[
      name:"instagram"
     },
     {
-     imgUrl: "/telegram (1).png",
+     imgUrl: "/telegram.png",
      link:"https://web.telegram.org/a/",
      href:"https://web.telegram.org/a/",
      name:"Telegram"
