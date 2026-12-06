@@ -239,7 +239,9 @@
     "savedPage": "Պահպանված Փոստեր | Travel Notes",
     "notificationPage": "Ծանուցումներ | Travel Notes",
     "privacyPage": "Գաղտնիության քաղաքականություն| Travel Notes",
-    "verifyPage": "Էլ․ փոստի հաստատում | Travel Notes"
+    "verifyPage": "Էլ․ փոստի հաստատում | Travel Notes",
+    "bookingPage":"Ամրագրում | Travel Notes"
+    
   },
 
   "profilePageText":{
@@ -412,6 +414,7 @@
   "adminSettings": "Կարգավորումներ",
   "notificationAdmin": "Ծանուցումներ",
   "blockUser":"Օգտատերերի Սև Ցուցակ", 
+  "booking":"Ամրագրումներ", 
   "notificationContentText": "Կառավարեք ձեր ադմինիստրատորի ծանուցումները։",
   "notificationContentTextTwo": "Կառավարեք ծանուցումներ ստանալու եղանակը։",
     "notificationsSettingsText":{
@@ -509,7 +512,8 @@
         "titleAdminNotificationPage":"Ծանուցում | Ադմինիստրատորի վահանակ",
     "titleAdminSettingPage":"Կարգավորումներ | Ադմինիստրատորի վահանակ",
     "titleAdminLogin":"Ադմինիստրատորի մուտք | Ճանապարհորդական բլոգ",
-    "titleAdminBlackedLists":"Սև ցուցակում ընդգրկված օգտատերեր|  Ադմինիստրատորի վահանակ"
+    "titleAdminBlackedLists":"Սև ցուցակում ընդգրկված օգտատերեր|  Ադմինիստրատորի վահանակ",
+      "titleAdminBoooking":"Ամրագրում | Ադմինիստրատորի Վահանակ"
   },
   "savePost": "Պահպանել Փոստը",
   "emptyPostHeader": "Գրառումներ չեն գտնվել",
@@ -565,5 +569,10 @@
       "relaxChatBtn":"Գտնել վայր",
       "foodChatBtn":"Հարցնել խոհարարին",
       "travelChatBtn":"Հարցնել ուղեկցորդին"
-    }
+    },
+     "chatbot": {
+    "welcome": "Բարև՛։ Ուրախ եմ քեզ տեսնել։ Ինչո՞վ կարող եմ օգնել այսօր։"
+  },
+    "chatBlocked":"Դուք արգելափակված եք։",
+     "writeMessage":"Գրեք հաղորդագրություն..."
 }

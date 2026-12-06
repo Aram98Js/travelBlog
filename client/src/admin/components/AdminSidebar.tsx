@@ -67,6 +67,11 @@ logo:"../../../src/assets/pngicons/block-user.png",
 link:"/admin/violationUsers",
 pageName:t("blockUser")
     },
+    {
+logo:"../../../src/assets/pngicons/booking.png",
+link:"/admin/bookings",
+pageName:t("booking")
+    },
  
   ]
   return (

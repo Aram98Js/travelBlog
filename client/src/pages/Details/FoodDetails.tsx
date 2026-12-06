@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import "./Details.scss";
-
+import "./details.scss";
+import { Helmet } from "react-helmet-async";
+import useCurrency from "../../hooks/useCurrency";
+import formatPrice from "../../utils/formatPrice";
 type Food = {
   _id: string;
   title: string;
@@ -13,7 +15,7 @@ type Food = {
 
 const FoodDetails = () => {
   const { id } = useParams<{ id: string }>();
-
+const { currency, rates } = useCurrency();
   const [post, setPost] = useState<Food | null>(null);
   const [loadedId, setLoadedId] = useState<string | null>(null);
   const [error, setError] = useState("");
@@ -85,6 +87,18 @@ const FoodDetails = () => {
   }
 
   return (
+
+
+    <>
+      <Helmet>
+  <title>{post?.title
+      ? `${post?.title} | Putevye Zametki`
+      : "Putevye Zametki"}</title>
+  <meta
+    name="description"
+    content={post?.short_description || ""}
+  />
+</Helmet>
     <main className="details-page">
       <div className="details-page__container">
         <div className="details-page__hero">
@@ -109,12 +123,13 @@ const FoodDetails = () => {
 
           {post.price != null && (
             <div className="details-page__info">
-              <span>{post.price} AMD</span>
+              <span>{formatPrice(post.price,currency,rates)}</span>
             </div>
           )}
         </article>
       </div>
     </main>
+    </>
   );
 };
 

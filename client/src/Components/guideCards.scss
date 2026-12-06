@@ -6,6 +6,7 @@
     overflow: hidden;
     box-shadow: 0 15px 40px rgba(0,0,0,0.08);
     transition: .35s ease;
+    border: 1px solid var(--border-color);
     cursor: pointer;
     &:hover {
         transform: translateY(-10px);
@@ -16,6 +17,7 @@
         .read-btn {
             background: #0ea5e9;
             color: white;
+         
         }
     }
 }
@@ -152,13 +154,13 @@
     height: 50px;
 .read-btn {
     border:none;
-    background: var(--button-bg);;
+    background: var(--button-bg,#333333);;
     padding:11px 18px;
     border-radius:30px;
     font-weight:600;
     cursor:pointer;
     transition:.3s;
-    color: var(--text-color)
+  color: #fff
 }
 
 .OrderBtn{

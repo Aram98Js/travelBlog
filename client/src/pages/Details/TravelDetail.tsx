@@ -2,7 +2,9 @@
 import { useParams } from 'react-router-dom'
 import './details.scss'
 import { useEffect, useState } from 'react';
-
+import useCurrency from "../../hooks/useCurrency";
+import formatPrice from "../../utils/formatPrice";
+import { Helmet } from 'react-helmet-async';
 
 type Travel = {
   _id: string;
@@ -19,6 +21,7 @@ const {id} = useParams<{id: string}>();
 const [loadingId,setLoadingId] = useState<string| null>(null);
 const [error,setError] = useState("");
 const [post,setPost] = useState<Travel| null>(null);
+  const { currency, rates } = useCurrency();
 
 
  useEffect(() => {
@@ -74,6 +77,7 @@ const [post,setPost] = useState<Travel| null>(null);
       </div>
     );
   }
+ 
 
   if (error) {
     return (
@@ -86,7 +90,23 @@ const [post,setPost] = useState<Travel| null>(null);
   if (!post) {
     return <p>Գրառումը չի գտնվել։</p>;
   }
+   console.log("POST:", post);
+console.log("POST TITLE:", post?.title);
+console.log("ID:", id);
   return (
+
+    <>
+    <Helmet>
+      
+  <title>{post?.title
+      ? `${post?.title} | Putevye Zametki`
+      : "Putevye Zametki"}</title>
+  <meta
+    name="description"
+    content={post?.short_description || ""}
+  />
+</Helmet>
+    
    <main className="details-page">
       <div className="details-page__container">
         <div className="details-page__hero">
@@ -111,12 +131,13 @@ const [post,setPost] = useState<Travel| null>(null);
 
           {post.price != null && (
             <div className="details-page__info">
-              <span>{post.price} AMD</span>
+              <span>{formatPrice(post.price,currency,rates)}</span>
             </div>
           )}
         </article>
       </div>
     </main>
+    </>
   )
 }
 

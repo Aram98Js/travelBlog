@@ -200,7 +200,7 @@ gap: 15px;
 
 .stat-card {
 
-    background:#111827;
+    background:  var(--bg-color,#111827);
 
     border-radius:20px;
 
@@ -208,7 +208,7 @@ gap: 15px;
 
     text-align:center;
 
-    border:1px solid rgba(255,255,255,.08);
+    border:1px solid var(--border-color,rgba(255,255,255,.08));
 
 
     h2 {

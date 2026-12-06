@@ -29,6 +29,7 @@ const getDataTravel = async ()=>{
     const response = await fetch("http://localhost:3000/postTravel");
     const data = await response.json();
     setTravelsData(data.allPostTravel)
+    console.log(travelsData);
   } catch (error) {
     console.log(error);
     
@@ -38,7 +39,7 @@ const getDataTravel = async ()=>{
 
 
 
-console.log(travelsData);
+
 
 }
 getDataTravel()

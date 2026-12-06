@@ -11,7 +11,7 @@ align-items: center;
   width: 300px;
   height: 100vh;
   padding: 30px;
-  background-color: white;
+  background-color: var(--bg-color);
   box-shadow: -5px 0 20px rgba(0, 0, 0, 0.15);
   transition: left 0.3s ease;
   z-index: 1000;
@@ -39,7 +39,7 @@ align-items: center;
     margin-top: 50px;
 
     a {
-      color: #222;
+      color: var(--text-color,#222);
       text-decoration: none;
       font-size: 20px;
 

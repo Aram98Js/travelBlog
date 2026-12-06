@@ -61,29 +61,6 @@
         min-width: 0;
 
         box-sizing: border-box;
-
-
-        .footerLogoBlock {
-
-            width: 350px;
-            max-width: 100%;
-
-            height: 100px;
-
-            @include flexPosition();
-
-            background-image:
-                url("../../src/assets/pngicons/putevye-zametki-logo.png");
-
-            background-repeat: no-repeat;
-
-            background-position: left center;
-
-            background-size: contain;
-
-        }
-
-
         p {
 
             width: 100%;

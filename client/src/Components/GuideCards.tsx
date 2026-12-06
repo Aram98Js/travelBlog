@@ -7,6 +7,7 @@ import BookingModal from "./BookingModal";
 
 import useCurrency from "../hooks/useCurrency";
 import formatPrice from "../utils/formatPrice";
+import Map from "./Map/Map";
 export  interface GuideCardProps {
      id:string
     image:string;
@@ -139,6 +140,8 @@ return (
 
 
     </div>
+    
+    {category === "Travel" && <Map />}
     <div className="guide-card-content">
         <div className="card-meta">
             <span>

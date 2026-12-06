@@ -1,5 +1,5 @@
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import type { KeyboardEvent } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import "./chatbot.scss";
+import { useTranslation } from "react-i18next";
 
 type ChatPost = {
   _id: string;
@@ -50,22 +51,20 @@ const ChatBot = ({
 
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: 1,
-      text: "Բարև 👋 Ինչո՞վ կարող եմ օգնել քեզ։",
-      sender: "bot"
-    }
-  ]);
+  const { t } = useTranslation();
 
-  useEffect(() => {
-    if (isOpen) {
-      messagesEndRef.current?.scrollIntoView({
-        behavior: "smooth",
-        block: "end"
-      });
-    }
-  }, [messages, loading, isOpen]);
+  const [messages, setMessages] = useState<Message[]>([]);
+
+  const welcomeMessage: Message = {
+    id: 1,
+    text: t("chatbot.welcome"),
+    sender: "bot"
+  };
+
+  const allMessages = [
+    welcomeMessage,
+    ...messages.filter(msg => msg.id !== 1)
+  ];
 
   const addBotMessage = (
     text: string,
@@ -156,6 +155,7 @@ const ChatBot = ({
         data.result || "Պատասխան չի ստացվել։",
         Array.isArray(data.posts) ? data.posts : []
       );
+
     } catch (error) {
       console.error("CHAT ERROR:", error);
 
@@ -164,6 +164,7 @@ const ChatBot = ({
           ? error.message
           : "Տեղի ունեցավ սխալ։"
       );
+
     } finally {
       setLoading(false);
     }
@@ -217,7 +218,7 @@ const ChatBot = ({
           </div>
 
           <div className="chatbot__messages">
-            {messages.map(msg => (
+            {allMessages.map(msg => (
               <div
                 key={msg.id}
                 className={`message message--${msg.sender}`}
@@ -276,7 +277,7 @@ const ChatBot = ({
             {loading && (
               <div className="message message--bot">
                 <div className="message__bubble">
-                  Մտածում եմ...
+                  {t("thinking")}
                 </div>
               </div>
             )}
@@ -289,8 +290,8 @@ const ChatBot = ({
               type="text"
               placeholder={
                 chatBlocked
-                  ? "Դուք արգելափակված եք"
-                  : "Գրեք հաղորդագրություն..."
+                  ? t("chatBlocked")
+                  : t("writeMessage")
               }
               value={message}
               onChange={evt =>

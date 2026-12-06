@@ -4,6 +4,8 @@ import "./adminBooking.scss";
 import adminFetch from "../adminFetch";
 import { useNavigate } from "react-router-dom";
 import Button from "../../Components/Button";
+import { Helmet } from "react-helmet-async";
+import { useTranslation } from "react-i18next";
 
 interface AdminBooking {
   _id: string;
@@ -32,7 +34,7 @@ interface AdminBooking {
 const AdminBookings = () => {
   const [bookings, setBookings] = useState<AdminBooking[]>([]);
   const [loading, setLoading] = useState(true);
-
+  const {t} = useTranslation()
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -101,6 +103,20 @@ setBookings(data.adminBooking);
   if (loading) return <h2>Loading bookings...</h2>;
 
   return (
+    <>
+    <Helmet>
+    <title>
+    {t("adminTitle.titleAdminBoooking")}
+    </title>
+    
+    
+    <meta
+    name="description"
+    content="
+    Admin Panel Page For Creating Food Post
+    "
+    />
+        </Helmet>
     <div className="adminBookings">
       <h1>Manage Bookings</h1>
 
@@ -140,6 +156,7 @@ setBookings(data.adminBooking);
         
       ))}
     </div>
+    </>
   );
 };
 

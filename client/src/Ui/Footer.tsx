@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import socialData from "../socialData";
 import { useState } from "react";
 import emailjs from '@emailjs/browser'
+import Logo from "../Components/Logo";
 
 interface EmailFormData{
   name:string,
@@ -88,9 +89,7 @@ href: "/relax"
 
         <div className="footer-brand">
 
-          <div className="footerLogoBlock">
-            
-          </div>
+        <Logo />
 
           <p>
             {t("discoverText")}

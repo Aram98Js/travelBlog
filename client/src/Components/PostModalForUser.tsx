@@ -24,7 +24,6 @@ const PostModalForUser = ({post,isOpen,onClose}:PostModalForUserProps) => {
 
     <div className="modal-body">
       <h2>{post.title}</h2>
-
       <div className="info">
         ⭐ {post.rating}
         📍 {post.location.city} , {post.location.country}

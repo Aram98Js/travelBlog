@@ -2,7 +2,7 @@
 .saved {
   min-height: 100vh;
   padding: 60px 20px 100px;
-  background: #f7f8fa;
+  background: var(--bg-color,#f7f8fa) ;
 
   &__container {
     width: 100%;
@@ -24,7 +24,7 @@
     h1 {
       margin: 0 0 8px;
 
-      color: #1f2937;
+      color: var(--text-color,#1f2937);
       font-size: 34px;
       font-weight: 700;
     }
@@ -32,7 +32,7 @@
     p {
       margin: 0;
 
-      color: #6b7280;
+      color:var(--text-color,#6b7280);
       font-size: 15px;
     }
   }
@@ -42,10 +42,10 @@
 
     border-radius: 20px;
 
-    background: #ffffff;
+    background:var(--bg-color);
     border: 1px solid #e5e7eb;
 
-    color: #6b7280;
+    color:var(--text-color,#6b7280);
 
     font-size: 14px;
     font-weight: 500;
@@ -75,7 +75,7 @@
 
   overflow: hidden;
 
-  background: #ffffff;
+  background:var(--bg-color);
 
   border: 1px solid #e7e9ec;
   border-radius: 18px;
@@ -256,7 +256,7 @@
 
   padding: 50px 20px;
 
-  background: #ffffff;
+  background: var(--bg-color);
 
   border: 1px dashed #d9dde2;
   border-radius: 18px;
@@ -275,9 +275,9 @@
 
     border-radius: 50%;
 
-    background: #f3f5f6;
+    background: var(--bg-color,#f3f5f6);
 
-    color: #8a9a96;
+    color:var(--text-color,#8a9a96);
 
     font-size: 30px;
   }

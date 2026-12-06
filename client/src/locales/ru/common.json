@@ -237,7 +237,8 @@
     "savedPage": "Сохраненные записи | Travel Notes",
     "notificationPage": "Оповещение | Travel Notes",
     "privacyPage": "Политика Конфиденциальности| Travel Notes",
-      "verifyPage": "Подтверждение электронной почты | Travel Notes"
+      "verifyPage": "Подтверждение электронной почты | Travel Notes",
+      "bookingPage": "Бронирование | Travel Notes"
   },
 
   "profilePage":{
@@ -418,6 +419,7 @@
   "adminSettings": "Настройкй",
   "notificationAdmin": "Оповещение",
   "blockUser":"Чёрный список пользователей", 
+    "booking": "Бронирование",
    "notificationContentText": "Управляйте уведомлениями администратора.",
   "notificationContentTextTwo": "Настройте способ получения уведомлений.",
   "notificationsSettingsText":{
@@ -509,7 +511,8 @@
     "titleAdminNotificationPage":"Уведомления | Панель администратора",
     "titleAdminSettingPage":"Настройки | Панель администратора",
     "titleAdminLogin":"Вход для администратора | Блог о путешествиях",
-    "titleAdminBlackedLists":"Пользователи в черном списке| Панель администратора"
+    "titleAdminBlackedLists":"Пользователи в черном списке| Панель администратора",
+    "titleAdminBoooking":"Бронирование | Панель администратора"
     
   },
   "savePost": "Сохранить Пост",
@@ -564,6 +567,11 @@
       "relaxChatBtn":"Найти место",
       "foodChatBtn":"Спросить шеф-повара",
       "travelChatBtn":"Спросить гида"
-}
+},
+ "chatbot": {
+    "welcome": "Привет! Рад тебя видеть. Чем могу помочь сегодня?"
+  },
+  "chatBlocked":"Вы заблокированы.",
+  "writeMessage":"пишите сообщения..."
 
 }

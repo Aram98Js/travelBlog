@@ -15,6 +15,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import useCurrency from "../../hooks/useCurrency";
 import formatPrice from "../../utils/formatPrice";
+import { Helmet } from "react-helmet-async";
 interface Booking {
   _id: string;
   category: "travel" | "food" | "relax";
@@ -78,6 +79,36 @@ const filters:FilterTypes[] = [
   { value: "Completed", label: t("myBooking.completed") },
 ];
   return (
+    <>
+          <Helmet>
+        <title>{t("pagesTitle.bookingPage")}</title>
+
+        <meta
+          name="description"
+          content="Manage your travel, food, and relaxation bookings in one place. View booking details, check reservation status, and manage your upcoming experiences."
+        />
+
+        <meta
+          name="keywords"
+          content="my bookings, travel reservations, food bookings, relaxation bookings, Putevye Zametki"
+        />
+
+        <meta name="robots" content="noindex, nofollow" />
+
+        <meta
+          property="og:title"
+          content="My Bookings | Putevye Zametki"
+        />
+
+        <meta
+          property="og:description"
+          content="View and manage your bookings with Putevye Zametki."
+        />
+
+        <meta property="og:type" content="website" />
+      </Helmet>
+
+    
     <section className="myBookings">
       <div className="bookingHeader">
         <div>
@@ -209,6 +240,7 @@ const filters:FilterTypes[] = [
         )}
       </div>
     </section>
+    </>
   );
 };
 

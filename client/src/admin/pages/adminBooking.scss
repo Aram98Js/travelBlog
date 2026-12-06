@@ -1,20 +1,16 @@
 .adminBookings {
   min-height: 100vh;
   padding: 40px;
-  background: #f5f7fb;
+  background: var(--admin-bg);
   color: #1e293b;
 
-  .pageHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 35px;
+  
 
     h1 {
       font-size: 30px;
       font-weight: 700;
-      margin: 0;
-      color: #172554;
+      margin-bottom: 15px;
+      color: var(--admin-text);
     }
 
     p {
@@ -22,13 +18,13 @@
       margin-top: 8px;
       font-size: 14px;
     }
-  }
+  
 
   .bookingItem {
     display: grid;
     grid-template-columns: 190px 1fr;
     gap: 25px;
-    background: #fff;
+    background: var(--admin-bg);
     border: 1px solid #e8edf5;
     border-radius: 18px;
     padding: 22px;
@@ -43,13 +39,13 @@
 
     h3 {
       font-size: 20px;
-      color: #172554;
+      color: var(--admin-text);
       margin: 0 0 15px;
     }
 
     p {
       font-size: 14px;
-      color: #64748b;
+      color: var(--admin-text);
       margin: 9px 0;
 
       strong {

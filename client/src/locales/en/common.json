@@ -229,7 +229,8 @@
     "savedPage": "Saved Posts | Travel Notes",
     "notificationPage": "Notification | Travel Notes",
     "privacyPage": "Privacy Policy | Travel Notes",
-    "verifyPage": "Verify Your Email | Travel Notes"
+    "verifyPage": "Verify Your Email | Travel Notes",
+     "bookingPage":"Booking | Travel Notes"
   },
 "year":"Year",
 "day":"Day",
@@ -413,6 +414,7 @@
   "adminSettings": "Settings",
   "notificationAdmin": "Notifications",
   "blockUser":"Users Black List",
+   "booking": "Booking",
   "notificationContentText": "Manage your admin notifications.",
   "notificationContentTextTwo": "Manage how you receive notifications.",
 
@@ -509,7 +511,8 @@
     "titleAdminNotificationPage":"Notification | Admin Panel",
     "titleAdminSettingPage":"Settings | Admin Panel",
     "titleAdminLogin":"Admin Login | Travel Blog",
-    "titleAdminBlackedLists":"Blacklisted Users| Admin Panel"
+    "titleAdminBlackedLists":"Blacklisted Users| Admin Panel",
+    "titleAdminBookings":"Booking | Admin Panel"
         
   },
   "commentModalHeader": "No pending comments",
@@ -563,5 +566,11 @@
       "relaxChatBtn":"Find a Place",
       "foodChatBtn":"Ask Chef",
       "travelChatBtn":"Ask Guide"
-    }
+    },
+     "chatbot": {
+    "welcome": "Hello! Nice to see you. How can I help you today?"
+  },
+  "chatBlocked":"You are blocked.",
+  "writeMessage":"Write Message..."
 }
+
