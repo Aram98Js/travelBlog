@@ -1,5 +1,5 @@
     import { Fragment, useEffect, useRef, useState } from "react";
-import "./VerifyPhone.scss";
+import "./verifyPhone.scss";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Helmet } from "react-helmet-async";
