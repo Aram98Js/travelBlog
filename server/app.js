@@ -58,7 +58,8 @@ import getBookingRouter from './routers/getBookingRoute.js';
 import cancelBookingRouter from './routers/cancelBookingRoute.js';
 import readNotificationRouter from './routers/readNotificationRoute.js';
 import { adminBookingRouter, adminBookingStatusRouter } from './routers/adminBookingRoute.js';
-
+import dns from "node:dns";
+dns.setDefaultResultOrder("ipv4first");
 dotenv.config();
 const app = express();
 app.use(bodyParser.urlencoded({ extended: true }));
@@ -102,8 +103,9 @@ app.use(adminBookingRouter)
 app.use(adminBookingStatusRouter)
 
 
+dns.setServers(["8.8.8.8", "1.1.1.1"]);
 //mongoose connection
-mongoose.connect(process.env.MONGOOSE_URI)
+mongoose.connect(process.env.MONGOOSE_URI).then(()=>console.log("mongoDb work")).catch((error) => console.log("mongoDB Crashed", error));
 
 
 
