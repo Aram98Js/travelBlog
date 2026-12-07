@@ -22,7 +22,7 @@ const {t} = useTranslation()
      const getDataFood = async ()=>{
 
           try {
-       const response = await fetch("http://localhost:3000/postFood");
+       const response = await fetch(`${import.meta.env.VITE_API_URL}/postFood`);
       const data = await response.json();
       setFoodPostData(data.allFoodPost);
       console.log(foodPostData);
