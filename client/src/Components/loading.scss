@@ -1,0 +1,220 @@
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #101820;
+  color: #f5e6c8;
+  overflow: hidden;
+
+  &.fullScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    min-height: 100vh;
+  }
+
+  &.inline {
+    width: 100%;
+    min-height: 300px;
+    border-radius: 16px;
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
+    padding: 30px 20px;
+    text-align: center;
+  }
+
+  .compassWrapper {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .outerRing,
+  .innerRing {
+    position: absolute;
+    border-radius: 50%;
+  }
+
+  .outerRing {
+    inset: 0;
+    border: 1px solid rgba(218, 181, 112, 0.5);
+    animation: rotate 12s linear infinite;
+  }
+
+  .innerRing {
+    inset: 12px;
+    border: 1px dashed rgba(218, 181, 112, 0.7);
+    animation: rotateReverse 18s linear infinite;
+  }
+
+  .compass {
+    color: #d9b36c;
+    animation: compassPulse 2s ease-in-out infinite;
+  }
+
+  .north,
+  .south,
+  .east,
+  .west {
+    position: absolute;
+    font-size: 11px;
+    font-weight: 600;
+    color: #d9b36c;
+  }
+
+  .north {
+    top: -17px;
+  }
+
+  .south {
+    bottom: -17px;
+  }
+
+  .east {
+    right: -17px;
+  }
+
+  .west {
+    left: -17px;
+  }
+
+  .title {
+    margin: 5px 0 0;
+    font-size: clamp(24px, 5vw, 34px);
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #f5e6c8;
+  }
+
+  .goldLine {
+    width: 90px;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      #d9b36c,
+      transparent
+    );
+  }
+
+  .description {
+    max-width: 300px;
+    margin: 0;
+    color: #c5b99f;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .progress {
+    width: 180px;
+    height: 3px;
+    background: rgba(217, 179, 108, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .progressBar {
+    width: 40%;
+    height: 100%;
+    background: #d9b36c;
+    border-radius: inherit;
+    animation: progressMove 2s ease-in-out infinite;
+  }
+
+  .dots {
+    display: flex;
+    gap: 8px;
+
+    span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #d9b36c;
+      animation: dotPulse 1.2s ease-in-out infinite;
+
+      &:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+
+      &:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+    }
+  }
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes rotateReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes compassPulse {
+  50% {
+    transform: scale(1.08);
+    opacity: 0.75;
+  }
+}
+
+@keyframes progressMove {
+  0% {
+    transform: translateX(-110%);
+  }
+
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+@keyframes dotPulse {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: scale(0.7);
+  }
+
+  40% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+@media (max-width: 480px) {
+  .loading {
+    .compassWrapper {
+      width: 110px;
+      height: 110px;
+    }
+
+    .title {
+      font-size: 24px;
+    }
+
+    .description {
+      font-size: 13px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading *,
+  .loading *::before,
+  .loading *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
