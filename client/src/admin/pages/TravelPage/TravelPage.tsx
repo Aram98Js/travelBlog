@@ -97,7 +97,7 @@ useEffect(() => {
 
     try {
       
-      const response = await adminFetch("http://localhost:3000/admin/list_for_travel",navigate);
+      const response = await adminFetch(`${import.meta.env.VITE_API_URL}/admin/list_for_travel`,navigate);
       if (!response) return 
       const data = await response.json();
       console.log(data);
@@ -138,7 +138,7 @@ try {
   const token = localStorage.getItem("data_token");
 
 
- const response =  await fetch("http://localhost:3000/admin/travel",{
+ const response =  await fetch(`${import.meta.env.VITE_API_URL}/admin/travel`,{
   method:"POST",
   body:formData,
   headers:{
@@ -179,7 +179,7 @@ setTravelForm({
 
 const deleteTravel = async (id:string) =>{
 const token = localStorage.getItem("data_token")
-  const response = await fetch(`http://localhost:3000/admin/travel/${id}`,{
+  const response = await fetch(`${import.meta.env.VITE_API_URL}/admin/travel/${id}`,{
     method: "DELETE",
       headers:{
     Authorization: `Bearer ${token}`
@@ -216,7 +216,7 @@ const saveTravel = async ()=>{
   const token = localStorage.getItem("data_token")
   if (editId) {
      await fetch(
-            `http://localhost:3000/admin/travel/${editId}`,
+            `${import.meta.env.VITE_API_URL}/admin/travel/${editId}`,
             {
                 method: "PATCH",
                 body: formData,
@@ -227,7 +227,7 @@ const saveTravel = async ()=>{
         );
   }else{
     await fetch(
-            `http://localhost:3000/admin/travel`,
+            `${import.meta.env.VITE_API_URL}/admin/travel`,
             {
                 method: "POST",
                 body: formData,

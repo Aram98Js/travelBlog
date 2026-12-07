@@ -109,7 +109,7 @@ useEffect(() => {
 
     try {
       const response = await fetch(
-        "http://localhost:3000/violationStatus",
+       `${import.meta.env.VITE_API_URL}/violationStatus`,
         {
           headers: {
             Authorization: `Bearer ${token}`

@@ -36,7 +36,7 @@ setAdminFormData({
 evt.preventDefault()
 
 try {
-      const response =  await  fetch("http://localhost:3000/adminLogin", {
+      const response =  await  fetch(`${import.meta.env.VITE_API_URL}/adminLogin`, {
   method: "POST",
   body: JSON.stringify({
     username: adminFormData.username,

@@ -44,7 +44,7 @@ const {t} = useTranslation()
     setSuccess("")
 try {
 const token = localStorage.getItem("data_token")
-const response = await fetch("http://localhost:3000/admin/settings",{
+const response = await fetch(`${import.meta.env.VITE_API_URL}/admin/settings`,{
   method:"PATCH",
   headers:{
 "Content-Type":"application/json",
@@ -82,7 +82,7 @@ const getSettingsInfo = async()=>{
 
   try {
 
-const response = await adminFetch("http://localhost:3000/admin/settings",navigate)
+const response = await adminFetch(`${import.meta.env.VITE_API_URL}/admin/settings`,navigate)
 
 if (!response) return
 const data = await response.json();

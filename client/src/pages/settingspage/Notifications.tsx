@@ -18,7 +18,7 @@ const[notificationData,setNotificationData] = useState<Notification[]>([]);
 useEffect(()=>{
 const  getNotification = async ()=>{
     const token = localStorage.getItem("accessToken")
-  const response = await fetch("http://localhost:3000/notifications",{
+  const response = await fetch(`${import.meta.env.VITE_API_URL}/notifications`,{
     headers:{
         Authorization: `Bearer ${token}`
     }

@@ -44,7 +44,7 @@ const saveAppearance = async (
     setMessage("");
 
     const response = await fetch(
-      "http://localhost:3000/admin/settings",
+      `${import.meta.env.VITE_API_URL}/admin/settings`,
       {
         method: "PATCH",
         headers: {

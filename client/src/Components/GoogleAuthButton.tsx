@@ -7,7 +7,7 @@ const GoogleAuthButton = () => {
   const handleSuccess = async (credential: string) => {
     try {
       const response = await fetch(
-        "http://localhost:3000/auth/google",
+       `${import.meta.env.VITE_API_URL}/auth/google`,
         {
           method: "POST",
           headers: {

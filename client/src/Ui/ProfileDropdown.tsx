@@ -72,7 +72,7 @@ const ProfileDropdown = ({user_data, logOutFunc, changeLangFunc, darkTheme, chan
   useEffect(() => {
     const getData = async () => {
       const token = localStorage.getItem("accessToken")
-      const response = await fetch("http://localhost:3000/notification/counter", {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/notification/counter`, {
         headers: {
           Authorization: `Bearer ${token}`
         }
@@ -87,7 +87,7 @@ const ProfileDropdown = ({user_data, logOutFunc, changeLangFunc, darkTheme, chan
   useEffect(() => {
     const getData = async () => {
       const token = localStorage.getItem("accessToken")
-      const response = await fetch("http://localhost:3000/save_post/counter", {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/save_post/counter`, {
         headers: {
           Authorization: `Bearer ${token}`
         }

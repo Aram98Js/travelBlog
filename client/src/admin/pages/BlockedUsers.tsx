@@ -29,7 +29,7 @@ useEffect(()=>{
 const getViolationUsers = async()=>{
     try {
         setLoading(true)
-       const response = await adminFetch("http://localhost:3000/admin/violationUsers",navigate);
+       const response = await adminFetch(`${import.meta.env.VITE_API_URL}/admin/violationUsers`,navigate);
        if (!response) return
         const data = await response.json()
   console.log(data);

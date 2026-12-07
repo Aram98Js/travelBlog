@@ -49,7 +49,7 @@ if (passwordData.newPassword.length <8) {
 setSaving(true)
     try {
         const token = localStorage.getItem("data_token")
-        const response = await fetch("http://localhost:3000/admin/profile/changePassword",{
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/admin/profile/changePassword`,{
             method:"PATCH",
             headers:{
                 "Content-Type": "application/json",

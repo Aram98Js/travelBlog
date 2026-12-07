@@ -31,7 +31,7 @@ const handleSubmit = async (evt: React.FormEvent)=>{
         return
      }
      const token = localStorage.getItem("accessToken");
-    const response = await fetch("http://localhost:3000/profile/changePassword",{
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/profile/changePassword`,{
         method:"PATCH",
         headers:{
               "Content-Type":"application/json",

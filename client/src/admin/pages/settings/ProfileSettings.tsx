@@ -29,7 +29,7 @@ const ProfileSettings = () => {
 
     try {
       
-      const response = await adminFetch("http://localhost:3000/admin/profile",navigate);
+      const response = await adminFetch(`${import.meta.env.VITE_API_URL}/admin/profile`,navigate);
 
      
 

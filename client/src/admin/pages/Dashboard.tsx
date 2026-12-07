@@ -33,7 +33,7 @@ const Dashboard = () => {
 const getDashboardPost = async()=>{
 
 
-const response = await adminFetch("http://localhost:3000/admin/dashboard/posts",navigate);
+const response = await adminFetch(`${import.meta.env.VITE_API_URL}/admin/dashboard/posts`,navigate);
 
 
 

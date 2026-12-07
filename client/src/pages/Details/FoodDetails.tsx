@@ -28,7 +28,7 @@ const { currency, rates } = useCurrency();
     const getFood = async () => {
       try {
         const response = await fetch(
-          `http://localhost:3000/food/${id}`,
+          `${import.meta.env.VITE_API_URL}/food/${id}`,
           { signal: controller.signal }
         );
 

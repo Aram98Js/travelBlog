@@ -254,8 +254,8 @@ const saveFood = async () => {
     const token = localStorage.getItem("data_token")    
     const response = await fetch(
       editingId
-        ? `http://localhost:3000/admin/food/${editingId}`
-        : "http://localhost:3000/admin/food",
+        ? `${import.meta.env.VITE_API_URL}/admin/food/${editingId}`
+        : `${import.meta.env.VITE_API_URL}/admin/food`,
       {
         method: editingId ? "PATCH" : "POST",
         body: formData,

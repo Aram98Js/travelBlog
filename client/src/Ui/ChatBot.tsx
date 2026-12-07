@@ -104,7 +104,7 @@ const ChatBot = ({
       const token = localStorage.getItem("accessToken");
 
       const response = await fetch(
-        "http://localhost:3000/ai/check",
+       `${import.meta.env.VITE_API_URL}/ai/check`,
         {
           method: "POST",
           headers: {

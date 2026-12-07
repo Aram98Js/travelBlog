@@ -40,7 +40,7 @@ function AiChefModal({ closeAiModal }: AiChefModalProps) {
     try {
                     const token = localStorage.getItem("accessToken")
                     setLoading(true)
-        const response = await fetch("http://localhost:3000/ai/food_advice",{
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/ai/food_advice`,{
             method:"POST",
               headers:{
                      "Content-Type":"application/json",

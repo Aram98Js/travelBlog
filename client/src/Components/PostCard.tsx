@@ -34,7 +34,7 @@ const sendComment = async (id:string)=>{
 const token = localStorage.getItem("accessToken");
 
 
-const response = await fetch(`http://localhost:3000/comment/post/${id}`,{
+const response = await fetch( `${import.meta.env.VITE_API_URL}/comment/post/${id}`,{
 method:"POST",
 headers:{
 "Content-Type":"application/json",

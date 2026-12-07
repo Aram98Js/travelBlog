@@ -48,7 +48,7 @@ const UrlData:DataURL[] = [
 
 const patchLikeCount = async (id: string,path:string)=>{
   const token =  localStorage.getItem("accessToken")
- const response = await fetch(`http://localhost:3000/admin/${path}/${id}/like`,{
+ const response = await fetch(`${import.meta.env.VITE_API_URL}/admin/${path}/${id}/like`,{
     method:"PATCH",
     headers:{
       Authorization: `Bearer ${token}`

@@ -52,7 +52,7 @@ const AdminNotification = () => {
 
 
 
-      const response = await adminFetch(`http://localhost:3000/admin/notification?page=${currentPage}&limit=${limit}`,navigate);
+      const response = await adminFetch(`${import.meta.env.VITE_API_URL}/admin/notification?page=${currentPage}&limit=${limit}`,navigate);
 
       
 
@@ -94,7 +94,7 @@ const data = await response.json();
   
   
     try {
-      const response = await adminFetch(`http://localhost:3000/admin/notification/${id}/read`,navigate,{
+      const response = await adminFetch(`${import.meta.env.VITE_API_URL}/admin/notification/${id}/read`,navigate,{
     method:"PATCH",
   }) 
   if(!response) return;

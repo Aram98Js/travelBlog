@@ -29,7 +29,7 @@ const MyBookingsRoute = () => {
       const accessToken = localStorage.getItem("accessToken");
 
       const response = await fetch(
-        `http://localhost:3000/booking/${id}/cancel`,
+        `${import.meta.env.VITE_API_URL}/booking/${id}/cancel`,
         {
           method: "PATCH",
           headers: {
@@ -60,7 +60,7 @@ const MyBookingsRoute = () => {
    const getBookings = async()=>{
     const token = localStorage.getItem("accessToken");
 
-    const response = await fetch("http://localhost:3000/booking",{
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/booking`,{
       method:"GET",
       headers: {
         "Content-Type":"application/json",

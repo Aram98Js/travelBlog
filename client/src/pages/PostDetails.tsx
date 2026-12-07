@@ -91,7 +91,7 @@ const PostDetails = () => {
   const getPost = async () => {
     try {
       const response = await fetch(
-        `http://localhost:3000/posts/${category}/${id}`
+        `${import.meta.env.VITE_API_URL}/posts/${category}/${id}`
       );
 
       if (!response.ok) {

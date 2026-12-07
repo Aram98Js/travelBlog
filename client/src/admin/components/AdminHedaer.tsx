@@ -18,7 +18,7 @@ const getAdminInfo = async()=>{
 
   try {
      const token = localStorage.getItem("data_token");
-      const response = await fetch("http://localhost:3000/admin/dashboard",{
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/admin/dashboard`,{
          headers: {
             Authorization: `Bearer ${token}`,
           },

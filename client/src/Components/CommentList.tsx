@@ -19,7 +19,7 @@ const CommentList = ({ postId }: PropsPostID) => {
 
   useEffect(() => {
     const getComments = async () => {
-      const response = await fetch(`http://localhost:3000/comment/post/${postId}`);
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/comment/post/${postId}`);
 
       const data = await response.json();
       setComments(data.comments);

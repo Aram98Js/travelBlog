@@ -39,7 +39,7 @@ const Saved = () => {
   useEffect(() => {
     const getData = async () => {
       const token = localStorage.getItem("accessToken")
-      const response = await fetch("http://localhost:3000/save_post/counter", {
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/save_post/counter`, {
         headers: {
           Authorization: `Bearer ${token}`
         }

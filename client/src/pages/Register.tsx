@@ -163,7 +163,7 @@ dataForm.append("city", formData.city);
   if (image) {
     dataForm.append("image",image)
   }
-  const response = await fetch("http://localhost:3000/userRegister",{
+  const response = await fetch(`${import.meta.env.VITE_API_URL}/userRegister`,{
         method:"POST",
         body:dataForm,
       
@@ -526,7 +526,7 @@ country.isoCode !== "AZ" &&
       ...prev,
       birthDate: {
         ...prev.birthDate,
-        month: Number(evt.target.value)
+        month: evt.target.value
       }
     }));
   }}

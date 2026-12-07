@@ -34,7 +34,7 @@ const navigate = useNavigate()
     try {
 
 
-      const response = await adminFetch("http://localhost:3000/admin/comments",navigate);
+      const response = await adminFetch(`${import.meta.env.VITE_API_URL}/admin/comments`,navigate);
 
 
 
@@ -61,7 +61,7 @@ getComments()
       const token = localStorage.getItem("data_token");
 
       const response = await fetch(
-        `http://localhost:3000/admin/comments/${commentId}`,
+        `${import.meta.env.VITE_API_URL}/admin/comments/${commentId}`,
         {
           method: "PATCH",
 

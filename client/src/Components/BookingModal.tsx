@@ -66,7 +66,7 @@ try {
       console.log("Invalid booking category");
       return;
     }
-  const response  = await fetch("http://localhost:3000/booking",{
+  const response  = await fetch( `${import.meta.env.VITE_API_URL}/booking`,{
     method: "POST",
     headers:{
          "Content-Type": "application/json",

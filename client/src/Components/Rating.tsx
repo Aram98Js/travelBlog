@@ -36,7 +36,7 @@ const Rating = ({
       setLoading(true);
 
       const response = await fetch(
-        `http://localhost:3000/reviews/${postId}`,
+       `${import.meta.env.VITE_API_URL}/reviews/${postId}`,
         {
           method: "POST",
           headers: {

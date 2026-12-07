@@ -41,7 +41,7 @@ const AdminBookings = () => {
     const getBookings = async () => {
       try {
         const response = await adminFetch(
-  "http://localhost:3000/admin/bookings",
+  `${import.meta.env.VITE_API_URL}/admin/bookings`,
   navigate
 );
 
@@ -71,7 +71,7 @@ setBookings(data.adminBooking);
 ) => {
   try {
     const response = await adminFetch(
-      `http://localhost:3000/admin/booking/${id}/status`,
+      `${import.meta.env.VITE_API_URL}/admin/booking/${id}/status`,
       navigate,
       {
         method: "PATCH",

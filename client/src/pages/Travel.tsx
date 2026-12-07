@@ -26,7 +26,7 @@ useEffect(()=>{
   
 const getDataTravel = async ()=>{
   try {
-    const response = await fetch("http://localhost:3000/postTravel");
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/postTravel`);
     const data = await response.json();
     setTravelsData(data.allPostTravel)
     console.log(travelsData);

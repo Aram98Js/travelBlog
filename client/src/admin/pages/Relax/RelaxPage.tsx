@@ -97,7 +97,7 @@ const [relaxForm,setRelaxForm] = useState<RelaxFormData>({
    const getRelaxData = async()=>{
 try {
 
-  const response = await adminFetch("http://localhost:3000/admin/relaxList",navigate)
+  const response = await adminFetch(`${import.meta.env.VITE_API_URL}/admin/relaxList`,navigate)
 
 if (!response) return
 
@@ -139,7 +139,7 @@ formData.append("price",relaxForm.price.toString())
 
   try {
     const token = localStorage.getItem("data_token")
-   const response = await fetch("http://localhost:3000/admin/relax",{
+   const response = await fetch(`${import.meta.env.VITE_API_URL}/admin/relax`,{
       method:"POST",
       body:formData,
          headers:{
@@ -178,7 +178,7 @@ setRelaxForm({
   const deleteRelaxPost = async (id:string)=>{
 
     const token = localStorage.getItem("data_token")
-    const response = await fetch(`http://localhost:3000/admin/relax/${id}`,{
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/admin/relax/${id}`,{
     method:"DELETE",
 headers:{
   Authorization: `Bearer ${token}`
@@ -221,7 +221,7 @@ formData.append("price",relaxForm.price.toString())
 
     const token = localStorage.getItem("data_token")
      await fetch(
-            `http://localhost:3000/admin/relax/${editingId}`,
+            `${import.meta.env.VITE_API_URL}/admin/relax/${editingId}`,
             {
                 method: "PATCH",
                 body: formData,
@@ -232,7 +232,7 @@ formData.append("price",relaxForm.price.toString())
         );
   }else{
     const token = localStorage.getItem("data_token")
-    await fetch(`http://localhost:3000/admin/relax`,
+    await fetch(`${import.meta.env.VITE_API_URL}/admin/relax`,
             {
                 method: "POST",
                 body: formData,

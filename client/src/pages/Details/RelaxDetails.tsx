@@ -29,7 +29,7 @@ const [post,setPost] = useState<Relax| null>(null)
     const getRelax = async () => {
       try {
         const response = await fetch(
-          `http://localhost:3000/relax/${id}`,
+          `${import.meta.env.VITE_API_URL}/relax/${id}`,
           { signal: controller.signal }
         );
 

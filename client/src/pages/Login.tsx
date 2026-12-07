@@ -59,7 +59,7 @@ const handleLogin = async (evt:React.FormEvent<HTMLFormElement>)=> {
         return;
     }
  
-const response =  await fetch("http://localhost:3000/userLogin",{
+const response =  await fetch(`${import.meta.env.VITE_API_URL}/userLogin`,{
 method:"POST",
 body: JSON.stringify({
     email: loginFormData.email,

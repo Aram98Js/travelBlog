@@ -3,7 +3,7 @@ import { RelaxRoute } from "../enums/relaxAiRoute";
 
 export const getNatureAdvice = async(message:string)=>{
     try {
-       const response = await fetch(`http://localhost:3000${RelaxRoute.NATURE}`,{
+       const response = await fetch(`${import.meta.env.VITE_API_URL}${RelaxRoute.NATURE}`,{
         method:"POST",
         headers:{
             "Content-Type":"application/json"
@@ -24,7 +24,7 @@ export const getNatureAdvice = async(message:string)=>{
 
 export const getWeekendAdvice = async(message:string)=>{
     try {
-       const response = await fetch(`http://localhost:3000${RelaxRoute.WEEKEND}`,{
+       const response = await fetch(`${import.meta.env.VITE_API_URL}/${RelaxRoute.WEEKEND}`,{
         method:"POST",
         headers:{
             "Content-Type":"application/json"
@@ -43,7 +43,7 @@ export const getWeekendAdvice = async(message:string)=>{
 }
 export const getSpaAdvice = async(message:string)=>{
     try {
-       const response = await fetch(`http://localhost:3000${RelaxRoute.SPA}`,{
+       const response = await fetch(`${import.meta.env.VITE_API_URL}/${RelaxRoute.SPA}`,{
         method:"POST",
         headers:{
             "Content-Type":"application/json"
@@ -61,7 +61,7 @@ export const getSpaAdvice = async(message:string)=>{
 }
 export const getFamilyAdvice = async(message:string)=>{
     try {
-       const response = await fetch(`http://localhost:3000${RelaxRoute.FAMILY}`,{
+       const response = await fetch(`${import.meta.env.VITE_API_URL}/${RelaxRoute.FAMILY}`,{
         method:"POST",
         headers:{
             "Content-Type":"application/json"

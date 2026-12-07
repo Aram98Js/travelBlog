@@ -62,7 +62,7 @@ const getProfile = async () => {
     const token = localStorage.getItem("accessToken");
 
     const response = await fetch(
-        "http://localhost:3000/profile",
+        `${import.meta.env.VITE_API_URL}/profile`,
         {
             headers: {
                 Authorization: `Bearer ${token}`
@@ -74,7 +74,7 @@ const getProfile = async () => {
             const refreshToken = localStorage.getItem("refreshToken");
 
     const refreshResponse = await fetch(
-        "http://localhost:3000/refreshToken",
+        `${import.meta.env.VITE_API_URL}/refreshToken`,
         {
             method: "POST",
             headers: {
@@ -108,7 +108,7 @@ useEffect(()=>{
 const getProfileStats = async()=>{
    try {
       const token = localStorage.getItem("accessToken")
-const response = await fetch("http://localhost:3000/profile/stats",{
+const response = await fetch(`${import.meta.env.VITE_API_URL}/profile/stats`,{
   headers:{
     Authorization: `Bearer ${token}`
   }

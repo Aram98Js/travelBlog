@@ -55,7 +55,7 @@ const Map = () => {
   useEffect(() => {
     const getTravels = async () => {
       try {
-        const response = await fetch("http://localhost:3000/postTravel");
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/postTravel`);
 
         if (!response.ok) {
           throw new Error("Failed to fetch travels");
