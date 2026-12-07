@@ -44,7 +44,7 @@ const Loading = ({ fullScreen = true }: LoadingProps) => {
         <div className="goldLine"></div>
 
         <p className="description">
-          {t("loading.description")}
+          {t("load.description")}
         </p>
 
         <div className="progress">

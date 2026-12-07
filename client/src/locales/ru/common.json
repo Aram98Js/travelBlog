@@ -532,6 +532,9 @@
      "blockedAt":"Заблокировано в"
   },
    "loading":"Загрузка...",
+   "load": {
+    "description": "Готовим твоё следующее путешествие..."
+  },
      "thinking":"Я думаю...",
     "AiRelaxChatBtns":{
       "natureBtn":"Природа",

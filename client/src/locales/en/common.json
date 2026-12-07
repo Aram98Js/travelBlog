@@ -531,6 +531,9 @@
 
 
   "loading":"LOADING...",
+   "load": {
+    "description": "Preparing your next journey..."
+  },
   "thinking":"I'm thinking...",
   "AiRelaxChatBtns":{
      "natureBtn":"Nature",
