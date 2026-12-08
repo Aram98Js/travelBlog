@@ -46,22 +46,34 @@ const UrlData:DataURL[] = [
   },
 ]
 
-const patchLikeCount = async (id: string,path:string)=>{
-  const token =  localStorage.getItem("accessToken")
- const response = await fetch(`${import.meta.env.VITE_API_URL}/admin/${path}/${id}/like`,{
-    method:"PATCH",
-    headers:{
-      Authorization: `Bearer ${token}`
+
+const patchLikeCount = async (id: string, path: string) => {
+  const token = localStorage.getItem("accessToken");
+
+  const response = await fetch(
+    `${import.meta.env.VITE_API_URL}/admin/${path}/${id}/like`,
+    {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
     }
-  })
+  );
+
   const updatedPost = await response.json();
+
+  if (!response.ok) {
+    console.error("LIKE ERROR:", updatedPost);
+    return;
+  }
 
   setPosts(prev =>
     prev.map(post =>
       post._id === id ? updatedPost : post
     )
   );
-}
+};
+
 
 
 useEffect(() => {
