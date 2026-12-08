@@ -1,4 +1,8 @@
+import L from "leaflet";
 
+import markerIcon from "leaflet/dist/images/marker-icon.png";
+import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
+import markerShadow from "leaflet/dist/images/marker-shadow.png";
 import { useEffect, useState } from "react";
 import {
   MapContainer,
@@ -21,6 +25,18 @@ type Travel = {
     longitude: number | null;
   };
 };
+
+const DefaultIcon = L.icon({
+  iconUrl: markerIcon,
+  iconRetinaUrl: markerIcon2x,
+  shadowUrl: markerShadow,
+  iconSize: [25, 41],
+  iconAnchor: [12, 41],
+  popupAnchor: [1, -34],
+  shadowSize: [41, 41],
+});
+
+L.Marker.prototype.options.icon = DefaultIcon;
 
 // Քարտեզի տեսանելի հատվածը հարմարեցնող կոմպոնենտ
 const FitBounds = ({ travels }: { travels: Travel[] }) => {
