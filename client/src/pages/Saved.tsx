@@ -151,52 +151,45 @@ const Saved = () => {
 
           </div>
           ):(
-             savedData.map((item)=>{
-                return(
-<article className="saved-card">
+             
+savedData.map((item) => (
+  <article className="saved-card" key={item._id}>
+    <div className="saved-card__image">
+      <img src={item.post.image} alt={item.post.title} />
+    </div>
 
-           
+    <div className="saved-card__body">
+      <div className="saved-card__top">
+        <span className="saved-card__category">
+          {item.category}
+        </span>
 
-            <div key={item._id} className="saved-card__body">
-                <div className="saved-card_image">
-                  <img src={item.post.image} alt="" />
-                  </div>    
-              <div className="saved-card__top">
-                <span className="saved-card__category">
-                  {item.category}
-                </span>
+        <span className="saved-card__date">
+          {new Date(item.createdAt).toLocaleDateString()}
+        </span>
+      </div>
 
-                <span className="saved-card__date">
-                  {new Date(item.createdAt).toLocaleDateString()}
-                </span>
-              </div>
+      <h2>{item.post.title}</h2>
 
-              <h2>
-               {item.post.title}
-              </h2>
+      <p>{item.post.description}</p>
 
-              <p>
-             {item.post.description}
-              </p>
+      <div className="saved-card__bottom">
+        <div className="likesandViews">
+          <span>❤️ {item.post.likesCount}</span>
+          <span>👁 {item.post.viewsCount}</span>
+        </div>
 
-              <div className="saved-card__bottom">
-               <div className="likesandViews">
-                <span>❤️ {item.post.likesCount}</span>
-                <span>👁 {item.post.viewsCount}</span>
-               </div>
-              
+        <Button
+          onClick={() => deleteSavedPost(item._id)}
+          className="saved-card__remove"
+        >
+          Remove
+        </Button>
+      </div>
+    </div>
+  </article>
+))
 
-                <Button onClick={()=>deleteSavedPost(item._id)} className="saved-card__remove">
-                  Remove
-                </Button >
-
-              </div>
-
-            </div>
-
-          </article>
-                )
-             })
           )}
           
 
