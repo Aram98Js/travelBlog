@@ -67,11 +67,16 @@ const patchLikeCount = async (id: string, path: string) => {
     return;
   }
 
-  setPosts(prev =>
-    prev.map(post =>
-      post._id === id ? updatedPost : post
-    )
-  );
+setPosts(prev =>
+  prev.map(post =>
+    post._id === id
+      ? {
+          ...post,
+          likesCount: updatedPost.likesCount
+        }
+      : post
+  )
+);
 };
 
 
