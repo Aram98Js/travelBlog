@@ -56,7 +56,7 @@ const Saved = () => {
     useEffect(()=>{
     const getSaveDatas = async () =>{
         const token = localStorage.getItem("accessToken");
-        const response = await fetch("http://localhost:3000/save_post",{
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/save_post`,{
             headers:{
                 Authorization: `Bearer ${token} `
             }
@@ -69,7 +69,7 @@ const Saved = () => {
 
     const deleteSavedPost = async(id:string)=>{
       const token = localStorage.getItem("accessToken")
-      const response = await fetch(`http://localhost:3000/delete_post/${id}`,{
+      const response = await fetch(`${import.meta.env.VITE_API_URL}/delete_post/${id}`,{
            method:"DELETE",
            headers:{
             Authorization: `Bearer ${token}`
