@@ -61,7 +61,7 @@ textArea:""
 }
 
 const handleViewCount =  async ( id: string,category:"Food" | "Travel" | "Relax")=>{
-  const response = await fetch(`http://localhost:3000/post/view/${category}/${id}`,{
+  const response = await fetch(`${import.meta.env.VITE_API_URL}/post/view/${category}/${id}`,{
     method:"PATCH"
   });
   const data = await response.json();
