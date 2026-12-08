@@ -53,7 +53,7 @@ const navigate = useNavigate();
 const actionSaveData = async (category:string, id:string)=>{
 
 const token = localStorage.getItem("accessToken")
-const response = await fetch(`http://localhost:3000/save_post/${category}/${id}`,{
+const response = await fetch(`${import.meta.env.VITE_API_URL}/save_post/${category}/${id}`,{
 method:"POST",
 headers:{
     Authorization: `Bearer ${token}`
