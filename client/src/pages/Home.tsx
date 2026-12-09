@@ -183,7 +183,10 @@ content="website"
       </div>
 
 <div className="postBlock">
-  <div className="paginationBlock">
+  {posts.length === 0?(
+    ""
+  ):(
+<div className="paginationBlock">
     <Button
       className="paginationBtn"
       disabled={page === 1 || loading}
@@ -200,6 +203,8 @@ content="website"
       <ChevronRight />
     </Button>
   </div>
+  )}
+  
 
   {loading ? (
     <Loading fullScreen={false} />
