@@ -100,7 +100,7 @@ const getFoodData = async ()=>{
 
   try {
     
-    const response = await adminFetch("http://localhost:3000/admin/foodList",navigate)
+    const response = await adminFetch(`${import.meta.env.VITE_API_URL}/admin/foodList`,navigate)
     if (!response ) return
     const data = await response.json();
     setFoodData(data.allFoods || [])
@@ -151,7 +151,7 @@ if(image){
 }
 try {
   const token = localStorage.getItem("data_token")
-const response = await fetch("http://localhost:3000/admin/food",{
+const response = await fetch(`${import.meta.env.VITE_API_URL}/admin/food`,{
         method:"POST",
         headers:{
           Authorization: `Bearer ${token}`
@@ -199,7 +199,7 @@ setFoodForm({
     }
 const deleteFood = async (id:string)=>{
   const token = localStorage.getItem("data_token")
-   const response = await fetch(`http://localhost:3000/admin/food/${id}`,{
+   const response = await fetch(`${import.meta.env.VITE_API_URL}/admin/food/${id}`,{
     method:"DELETE",
 headers:{
   authorization: `Bearer ${token}`
