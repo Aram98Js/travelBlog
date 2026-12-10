@@ -75,105 +75,124 @@ export default defineConfig([
 ])
 
 ```
-# 🌍 Travel Platform
+# 🌍 Putevye Zametki — Travel Platform
 
-## 🇬🇧 English
+A Full-Stack travel platform built with React, TypeScript, Node.js, Express, and MongoDB.
 
-### About the Project
+🌐 **Live Demo:** https://putevyezametki.vercel.app
 
-Travel Platform is a modern full-stack web application designed for travelers who want to discover interesting places, explore experiences, and share travel content.
+---
 
-The platform allows users to view travel, food, and relaxation posts, interact with content through likes and comments, and explore detailed information about different destinations.
+# 🇬🇧 English
 
-The project includes a user interface for travelers and an admin dashboard for managing content.
+## About the Project
 
-### Features
+Putevye Zametki is a modern Full-Stack web application designed for travelers who want to discover interesting places, explore new experiences, and share travel-related content.
 
-- 🌎 Travel, Food, and Relax categories
-- 🔐 User authentication with JWT
-- 👤 User profile system
-- 🛠 Admin dashboard for content management
-- 📝 Create, edit, and delete posts
-- 🖼 Image upload functionality
-- ❤️ Like system
-- 👁 Views counter
-- 💬 Comment system
+The platform allows users to explore Travel, Food, and Relax categories, interact with posts, make bookings, and receive AI-powered recommendations.
+
+It includes a user-facing interface and an admin dashboard for managing platform content.
+
+## Features
+
+### User Features
+- 🔐 User registration and authentication with JWT
+- 👤 User profile and account settings
+- 🌍 Travel, Food, and Relax categories
+- ❤️ Likes and 💬 comments
+- 👁 Post view counter
 - 🔍 Search and filtering
-- 🌐 Multi-language support
+- 📄 Pagination
+- 📅 Booking system for Travel, Food, and Relax posts
+- 🌐 Multi-language support (English, Russian, Armenian)
 - 📱 Responsive design
 
-### Technologies
+### AI Features
+- 🤖 AI Chatbot for recommendations based on available platform content
+- 👨‍🍳 AI Chef for generating meal suggestions based on available ingredients
 
-#### Frontend
+### Admin Features
+- 🛠 Admin dashboard
+- 📝 Create, edit, and delete posts
+- 🖼 Image upload and management
+- 📊 Content management
 
+## Technologies
+
+### Frontend
 - React
 - TypeScript
+- Vite
 - React Router
 - SCSS
-- Vite
+- i18next
+- Axios
 
-#### Backend
-
+### Backend
 - Node.js
 - Express.js
 - MongoDB
 - Mongoose
 - JWT Authentication
+- bcrypt
 - Multer
 - Cloudinary
 
-### Project Structure
+### Integrations
+- Google Gemini API
+- EmailJS
+- React Leaflet
 
-```
+## Project Structure
+
+
 client/
- ├── src/
- ├── components/
- ├── pages/
+ └── src/
+     ├── components/
+     ├── pages/
+     ├── hooks/
+     ├── services/
+     ├── utils/
+     └── ...
 
 server/
  ├── controllers/
  ├── models/
  ├── routes/
- └── middleware/
-```
+ ├── middleware/
+ └── ...
 
-### Installation
+
+## Installation
 
 Clone the repository:
 
-```bash
+
 git clone your-repository-link
-```
 
-Install dependencies:
 
-Frontend:
+### Frontend
 
-```bash
+
 cd client
 npm install
-```
+npm run dev
 
-Backend:
 
-```bash
+### Backend
+
+
 cd server
 npm install
-```
-
-Create `.env` files and add required environment variables.
-
-Run frontend:
-
-```bash
-npm run dev
-```
-
-Run backend:
-
-```bash
 npm start
-```
+
+Create the required `.env` files for both frontend and backend and configure the necessary environment variables.
+
+**Note:** Never commit API keys, passwords, JWT secrets, or other sensitive environment variables.
+
+## Live Demo
+
+🌐 https://putevyezametki.vercel.app
 
 ---
 
@@ -181,46 +200,93 @@ npm start
 
 ## О проекте
 
-Travel Platform — это современное full-stack веб-приложение для путешественников, которое помогает открывать новые места, изучать интересные направления и делиться туристическим контентом.
+Putevye Zametki — современное Full-Stack веб-приложение для путешественников, которое помогает открывать новые места, изучать интересные направления и делиться впечатлениями.
 
-Пользователи могут просматривать публикации о путешествиях, еде и отдыхе, ставить лайки, оставлять комментарии и получать подробную информацию о различных направлениях.
+Платформа позволяет просматривать публикации в категориях Travel, Food и Relax, взаимодействовать с контентом, оформлять бронирования и получать рекомендации с помощью искусственного интеллекта.
 
 Проект включает пользовательскую часть и административную панель для управления контентом.
 
-### Возможности
+## Возможности
 
+### Возможности пользователя
+- 🔐 Регистрация и авторизация с использованием JWT
+- 👤 Личный кабинет и настройки профиля
 - 🌍 Категории Travel, Food и Relax
-- 🔐 Авторизация пользователей через JWT
-- 👤 Личный кабинет пользователя
-- 🛠 Админ-панель управления
-- 📝 Создание, изменение и удаление публикаций
-- 🖼 Загрузка изображений
-- ❤️ Система лайков
-- 👁 Подсчет просмотров
-- 💬 Система комментариев
+- ❤️ Лайки и 💬 комментарии
+- 👁 Счетчик просмотров
 - 🔍 Поиск и фильтрация
-- 🌐 Поддержка нескольких языков
+- 📄 Пагинация
+- 📅 Система бронирования Travel, Food и Relax
+- 🌐 Поддержка английского, русского и армянского языков
 - 📱 Адаптивный дизайн
 
-### Используемые технологии
+### AI-функции
+- 🤖 AI Chatbot для рекомендаций на основе доступных публикаций платформы
+- 👨‍🍳 AI Chef для предложений блюд на основе имеющихся ингредиентов
 
-Frontend:
+### Возможности администратора
+- 🛠 Административная панель
+- 📝 Создание, редактирование и удаление публикаций
+- 🖼 Загрузка и управление изображениями
+- 📊 Управление контентом
 
+## Используемые технологии
+
+### Frontend
 - React
 - TypeScript
+- Vite
 - React Router
 - SCSS
-- Vite
+- i18next
+- Axios
 
-Backend:
-
+### Backend
 - Node.js
 - Express.js
 - MongoDB
 - Mongoose
-- JWT
+- JWT Authentication
+- bcrypt
 - Multer
 - Cloudinary
+
+### Интеграции
+- Google Gemini API
+- EmailJS
+- React Leaflet
+
+## Установка
+
+Клонирование репозитория:
+
+```bash
+git clone your-repository-link
+```
+
+### Frontend
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+### Backend
+
+```bash
+cd server
+npm install
+npm start
+```
+
+Создайте необходимые `.env` файлы для frontend и backend и добавьте требуемые переменные окружения.
+
+**Важно:** Не публикуйте API-ключи, пароли и секретные JWT-ключи в репозитории.
+
+## Демо проекта
+
+🌐 https://putevyezametki.vercel.app
 
 ---
 
@@ -228,45 +294,90 @@ Backend:
 
 ## Նախագծի մասին
 
-Travel Platform-ը ժամանակակից full-stack վեբ հավելված է, որը նախատեսված է ճանապարհորդների համար։
+Putevye Zametki-ն ժամանակակից Full-Stack վեբ հավելված է՝ նախատեսված ճանապարհորդությունների, սննդի և հանգստի սիրահարների համար։
 
-Հարթակը հնարավորություն է տալիս օգտատերերին բացահայտել նոր վայրեր, ուսումնասիրել ճանապարհորդական ուղղություններ և կիսվել հետաքրքիր բովանդակությամբ։
+Հարթակը հնարավորություն է տալիս օգտատերերին բացահայտել նոր վայրեր, ուսումնասիրել հետաքրքիր ուղղություններ, կիսվել հրապարակումներով, փոխազդել բովանդակության հետ և կատարել ամրագրումներ։
 
-Օգտատերերը կարող են դիտել ճանապարհորդության, սննդի և հանգստի բաժինների հրապարակումները, գնահատել դրանք, թողնել մեկնաբանություններ և ստանալ մանրամասն տեղեկատվություն տարբեր վայրերի մասին։
+Նախագիծը ներառում է օգտատիրոջ հատված և ադմինիստրատիվ վահանակ՝ բովանդակությունը կառավարելու համար։
 
-Նախագիծը ներառում է ինչպես օգտատերերի հատված, այնպես էլ ադմինիստրատիվ վահանակ՝ բովանդակությունը կառավարելու համար։
+## Հնարավորություններ
 
-### Հնարավորություններ
-
+### Օգտատիրոջ հնարավորություններ
+- 🔐 Գրանցում և մուտք JWT նույնականացմամբ
+- 👤 Օգտատիրոջ անձնական էջ և կարգավորումներ
 - 🌍 Travel, Food և Relax բաժիններ
-- 🔐 JWT-ով օգտատերերի գրանցում և մուտք
-- 👤 Օգտատիրոջ անձնական էջ
-- 🛠 Ադմին վահանակ
-- 📝 Գրառումների ավելացում, փոփոխում և ջնջում
-- 🖼 Նկարների վերբեռնում
-- ❤️ Like համակարգ
+- ❤️ Հավանումներ և 💬 մեկնաբանություններ
 - 👁 Դիտումների հաշվիչ
-- 💬 Մեկնաբանությունների համակարգ
 - 🔍 Որոնում և ֆիլտրացիա
-- 🌐 Բազմալեզու աջակցություն
+- 📄 Էջավորում (Pagination)
+- 📅 Travel, Food և Relax հրապարակումների ամրագրման համակարգ
+- 🌐 Անգլերեն, ռուսերեն և հայերեն լեզուների աջակցություն
 - 📱 Responsive դիզայն
 
-### Օգտագործված տեխնոլոգիաներ
+### Արհեստական բանականության հնարավորություններ
+- 🤖 AI Chatbot՝ հարթակում առկա հրապարակումների հիման վրա առաջարկություններ ստանալու համար
+- 👨‍🍳 AI Chef՝ առկա բաղադրիչների հիման վրա ուտեստների առաջարկություններ ստանալու համար
 
-Frontend:
+### Ադմինիստրատորի հնարավորություններ
+- 🛠 Ադմինիստրատիվ վահանակ
+- 📝 Հրապարակումների ավելացում, խմբագրում և ջնջում
+- 🖼 Նկարների վերբեռնում և կառավարում
+- 📊 Բովանդակության կառավարում
 
+## Օգտագործված տեխնոլոգիաներ
+
+### Frontend
 - React
 - TypeScript
+- Vite
 - React Router
 - SCSS
-- Vite
+- i18next
+- Axios
 
-Backend:
-
+### Backend
 - Node.js
 - Express.js
 - MongoDB
 - Mongoose
-- JWT
+- JWT Authentication
+- bcrypt
 - Multer
 - Cloudinary
+
+### Ինտեգրացիաներ
+- Google Gemini API
+- EmailJS
+- React Leaflet
+
+## Տեղադրում
+
+Կլոնավորեք repository-ն՝
+
+```bash
+git clone your-repository-link
+```
+
+### Frontend
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+### Backend
+
+```bash
+cd server
+npm install
+npm start
+```
+
+Ստեղծեք անհրաժեշտ `.env` ֆայլերը frontend-ի և backend-ի համար և ավելացրեք պահանջվող միջավայրի փոփոխականները։
+
+**Կարևոր․** Մի հրապարակեք API բանալիները, գաղտնաբառերը և JWT գաղտնի բանալիները GitHub-ում։
+
+## Նախագծի հղում
+
+🌐 https://putevyezametki.vercel.app
