@@ -27,17 +27,38 @@
   background: #fff;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
   animation: modalOpen 0.25s ease;
+  padding: 30px;
+  background: var(--bg-color);
+  overflow-y: auto;
+
+  &::-webkit-scrollbar {
+    width: 7px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #e8eee9;
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #173f35;
+    border-radius: 10px;
+
+    &:hover {
+      background: #245c4d;
+    }
+}
 
   h2 {
     margin: 0 0 12px;
-    color: #1e293b;
+    color: var(--text-color,#1e293b) ;
     font-size: 25px;
     font-weight: 700;
   }
 
   p {
     margin: 8px 0;
-    color: #64748b;
+    color: var(--text-color,#64748b);
     line-height: 1.6;
   }
 
@@ -106,7 +127,7 @@
     label {
       font-size: 14px;
       font-weight: 600;
-      color: #333;
+      color: var(--text-color,#333) ;
     }
 
     .form-control {
@@ -115,8 +136,8 @@
       padding: 0 15px;
       border: 1px solid #e0e0e0;
       border-radius: 10px;
-      background: #fafafa;
-      color: #222;
+      background: var( --input-bg,#fafafa) ;
+      color: var(--text-color,#222) ;
       font-size: 14px;
       font-family: inherit;
       outline: none;

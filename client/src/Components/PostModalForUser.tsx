@@ -2,13 +2,17 @@
 import "./postModalForUser.scss"
 import type { UserPostData } from '../admin/Interfaces/interface';
 import Button from './Button';
-
+import useCurrency from "../hooks/useCurrency";
+import formatPrice from "../utils/formatPrice";
+import { ArrowRight } from "lucide-react";
  interface PostModalForUserProps {
   post: UserPostData | null;
   isOpen: boolean;
   onClose: () => void;
+   onBookNow: (post: UserPostData) => void;
 }
-const PostModalForUser = ({post,isOpen,onClose}:PostModalForUserProps) => {
+const PostModalForUser = ({post,isOpen,onClose,onBookNow}:PostModalForUserProps) => {
+  const { currency, rates } = useCurrency();
       if (!isOpen || !post) return null;
   return (
     <div className="user-modal-overlay" onClick={onClose}>
@@ -36,13 +40,17 @@ const PostModalForUser = ({post,isOpen,onClose}:PostModalForUserProps) => {
       </div>
 
       <p>{post.description}</p>
+      <p>{formatPrice(post.price,currency,rates)}</p>
 
       <div className="footer">
         📅 Date {new Date(post.createdAt).toLocaleDateString()}
 
-        <button>
-          Book Now
-        </button>
+    <Button className="bookNowBtn" onClick={() => post && onBookNow(post)}>
+   <p>Book Now</p>
+  <i className="lucide-icon">
+    <ArrowRight size={18} />
+  </i>
+</Button>
       </div>
 
     </div>

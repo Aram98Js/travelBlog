@@ -16,7 +16,7 @@ top: 100px;
     max-width: 480px;
     padding: 35px;
     border-radius: 16px;
-    background: #fff;
+    background: var(--bg-color);
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
     box-sizing: border-box;
   
@@ -25,7 +25,7 @@ top: 100px;
         justify-content: space-between;
         margin-top: 3px;
         a{
-          color: #000;
+          color: var(--text-color);
           text-decoration: none;
         }
     }
@@ -72,8 +72,8 @@ top: 100px;
  
       border-radius: 8px;
       border-radius: 8px;
-      background: #fff;
-      color: #333;
+      background: var(--bg-color);
+      color: var(--text-color);
       
 
     svg {
@@ -89,7 +89,7 @@ top: 100px;
     
          border-top-left-radius: 8px !important;
       border-bottom-left-radius: 8px !important;
-      background: #fff;
+      background: var(--input-bg);
       color: #333;
       font-size: 15px;
       outline: none;
@@ -100,7 +100,7 @@ top: 100px;
     label {
       font-size: 15px;
       font-weight: 500;
-      color: #333;
+      color: var(--text-color);
     }
 
      input, 
@@ -111,8 +111,8 @@ top: 100px;
       border: 1px solid #dcdcdc;
   border-radius: 8px ;
       border-radius: 8px;
-      background: #fff;
-      color: #333;
+      background: var(--input-bg);
+      color: var(--text-color);
       font-size: 15px;
       outline: none;
       box-sizing: border-box;

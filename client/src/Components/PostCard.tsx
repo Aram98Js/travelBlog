@@ -7,6 +7,10 @@ import type { Post, UserPostData } from "../admin/Interfaces/interface";
 import './PostCard.scss'
 
 import PostModalForUser from "../Components/PostModalForUser"
+import formatPrice from "../utils/formatPrice";
+import useCurrency from "../hooks/useCurrency";
+import type { GuideCardProps } from "./GuideCards";
+import BookingModal from "./BookingModal";
 
 interface PostCardProps {
   post: Post;
@@ -20,7 +24,10 @@ interface TextArea{
 
 const PostCard = ({post,likeFunc}: PostCardProps) => {
 const [openModalData,setOPenModalData] = useState<UserPostData | null>(null);
+const [bookingOpen, setBookingOpen] = useState(false);
+const [selectedCard, setSelectedCard] = useState<GuideCardProps | null>(null);
 const [openModal,setOpenModal] = useState<boolean>(false) 
+  const { currency, rates } = useCurrency();
 const [textAreaData,setTextAreaData] = useState<TextArea>({
 textArea: ""
 })
@@ -88,6 +95,23 @@ const handleCloseModal = ()=>{
 
 console.log("POST USER:", post.user);
 console.log("POST DATA:", post);
+const handleBookNow = (post: UserPostData) => {
+  setSelectedCard({
+    id: post._id,
+    image: post.image,
+    title: post.title,
+    category: post.category,
+    description: post.description,
+    city: post.location.city,
+    country: post.location.country,
+    rating: post.rating,
+    views: post.viewsCount,
+    price: post.price,
+    likes: post.likesCount
+  });
+
+  setBookingOpen(true);
+};
   return (
 
     <Fragment>
@@ -129,6 +153,9 @@ console.log("POST DATA:", post);
 
     <p className="post-description">
       {post.description}
+    </p>
+    <p className="post-description">
+      {formatPrice(post.price,currency,rates)}
     </p>
 
 
@@ -201,6 +228,15 @@ console.log("POST DATA:", post);
   isOpen={openModal}
   post={openModalData}
   onClose={handleCloseModal}
+  onBookNow={handleBookNow}
+/>
+<BookingModal
+  selectedCard={selectedCard}
+  isOpen={bookingOpen}
+  onClose={() => {
+    setBookingOpen(false);
+    setSelectedCard(null);
+  }}
 />
     </Fragment>
  

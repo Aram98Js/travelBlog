@@ -126,7 +126,8 @@ export type Post = {
 updatedAt:string;
 likesCount: number,
 viewsCount: number,
-commentCount: number
+commentCount: number,
+price: number,
 location: {
   city: string,
   country: string
@@ -197,5 +198,6 @@ export interface UserPostData {
  viewsCount:number;
  commentCount:number;
  createdAt:string;
+ price: number,
  category:string;
 }

@@ -54,10 +54,31 @@ border-radius: 15px;
   max-width: 850px;
   max-height: 90vh;
   overflow-y: auto;
-  background: #fff;
+  background: var(--bg-color);
   border-radius: 20px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
   animation: modalShow .3s ease;
+  padding: 30px;
+  background: var(--bg-color);
+  overflow-y: auto;
+
+  &::-webkit-scrollbar {
+    width: 7px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: #e8eee9;
+    border-radius: 10px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #173f35;
+    border-radius: 10px;
+
+    &:hover {
+      background: #245c4d;
+    }
+}
 }
 
 .user-modal img {
@@ -67,9 +88,7 @@ border-radius: 15px;
   border-radius: 20px 20px 0 0;
 }
 
-.modal-content {
-  padding: 30px;
-}
+
 
 .modal-content h2 {
   font-size: 32px;
@@ -84,6 +103,7 @@ border-radius: 15px;
   flex-wrap: wrap;
   gap: 15px;
   margin-bottom: 20px;
+   background: var(--bg-color)
 }
 
 .location {
@@ -112,6 +132,41 @@ border-radius: 15px;
   line-height: 1.8;
   margin-bottom: 30px;
 }
+.bookNowBtn {
+display: flex;
+justify-content: center;
+align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 12px;
+  background: #173f35;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  overflow: hidden;
+
+  &:hover {
+    background: #245c4d;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(23, 63, 53, 0.25);
+
+    svg {
+      transform: translateX(4px);
+    }
+  }
+
+  svg {
+    transition: transform 0.3s ease;
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
 
 .modal-footer {
   display: flex;
@@ -125,6 +180,7 @@ border-radius: 15px;
   color: #888;
   font-size: 15px;
 }
+
 
 .book-btn {
   border: none;
