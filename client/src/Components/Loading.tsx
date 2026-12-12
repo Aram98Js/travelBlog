@@ -18,7 +18,7 @@ const Loading = ({ fullScreen = true }: LoadingProps) => {
       role="status"
       aria-live="polite"
     >
-      <div className="content}">
+      <div className="content">
         <div className="compassWrapper">
           <div className="outerRing"></div>
           <div className="innerRing"></div>
