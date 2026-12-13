@@ -8,7 +8,7 @@ import User from "../models/User.js";
 
 const BookingController = async(req,res)=>{
     try {
-const {category,post,postModel,date,peopleCount,quantity,contactName,phoneNumber,address,endDate,source} = req.body
+const {category,post,postModel,date,peopleCount,quantity,contactName,phoneNumber,address,endDate,source,language} = req.body
         const user = req.user.id;
  
         
@@ -112,7 +112,8 @@ if(!roleAdmin){
             address,
             endDate,
             source,
-      totalPrice
+      totalPrice,
+      language: ["hy", "ru", "en"].includes(language) ? language : "ru",
         })
 
 

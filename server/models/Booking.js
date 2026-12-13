@@ -64,6 +64,11 @@ source: {
     type: String,
     enum: ["chatbot","website"],
     default: "website"
+},
+language: {
+    type: String,
+    enum: ["hy", "ru", "en"],
+    default: "ru"
 }
 
 },

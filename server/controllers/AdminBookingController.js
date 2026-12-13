@@ -1,4 +1,5 @@
 import BookingModel from "../models/Booking.js"
+import { sendBookingConfirmedEmail, sendBookingRejectedEmail } from "../utils/emailService.js";
 
 
 
@@ -22,24 +23,23 @@ try {
 }
 
 
-const UpdateBookingStatus = async(req,res)=>{
 
-
+const UpdateBookingStatus = async (req, res) => {
     try {
-const {id} = req.params;
-const {status} = req.body;
+        const { id } = req.params;
+        const { status } = req.body;
 
-const allowedStatus = ["Confirmed","Rejected"];
-if(!allowedStatus.includes(status)){
-     return res.status(400).json({
+        const allowedStatus = ["Confirmed", "Rejected"];
+
+        if (!allowedStatus.includes(status)) {
+            return res.status(400).json({
                 msg: "Invalid booking status"
             });
-}
- const booking = await BookingModel.findByIdAndUpdate(
-            id,
-            { status },
-            { new: true, runValidators: true }
-        );
+        }
+
+        const booking = await BookingModel.findById(id)
+            .populate("user", "username email")
+            .populate("post");
 
         if (!booking) {
             return res.status(404).json({
@@ -47,20 +47,38 @@ if(!allowedStatus.includes(status)){
             });
         }
 
+        if (booking.status !== "Pending") {
+            return res.status(400).json({
+                msg: "Booking status has already been processed"
+            });
+        }
+
+        booking.status = status;
+        await booking.save();
+
+        try {
+            if (status === "Confirmed") {
+                await sendBookingConfirmedEmail(booking, booking.user);
+            } else if (status === "Rejected") {
+                await sendBookingRejectedEmail(booking, booking.user);
+            }
+        } catch (emailError) {
+            console.error("Booking email error:", emailError);
+        }
+
         return res.status(200).json({
             msg: `Booking ${status.toLowerCase()} successfully`,
             booking
         });
-        
+
     } catch (error) {
-         console.error(error);
+        console.error(error);
 
         return res.status(500).json({
             msg: "Server Error"
         });
     }
-
-}
+};
 
 
 export {AdminBookingController,UpdateBookingStatus}

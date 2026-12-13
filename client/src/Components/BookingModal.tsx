@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import type { GuideCardProps } from "./GuideCards";
 import { createPortal } from "react-dom";
 import "./bookingModal.scss";
+import { useTranslation } from "react-i18next";
 
 interface BookingModalProps {
   selectedCard: GuideCardProps | null;
@@ -20,6 +21,7 @@ interface BookingForm {
 }
 
 const BookingModal = ({selectedCard,isOpen,onClose}: BookingModalProps) => {
+  const { i18n } = useTranslation();
     const [bookingFormData,setBookingFormData] = useState<BookingForm>({
         contactName:"",
         phoneNumber:"",
@@ -83,7 +85,8 @@ address:bookingFormData.address,
 quantity: bookingFormData.quantity,
 peopleCount:bookingFormData.peopleCount,
 date: bookingFormData.date,
-endDate: bookingFormData.endDate  
+endDate: bookingFormData.endDate,
+    language: i18n.language.split("-")[0]
     })
   }) 
   
