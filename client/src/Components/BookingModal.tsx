@@ -97,6 +97,15 @@ endDate: bookingFormData.endDate,
     console.log(error);
     
 }
+setBookingFormData({
+  contactName:"",
+  address:"",
+  endDate:"",
+  date:"",
+  peopleCount:0,
+  phoneNumber:"",
+  quantity:0
+})
 }
   return createPortal(
     <div className="overlay" onClick={onClose}>
