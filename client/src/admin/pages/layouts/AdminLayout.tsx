@@ -37,7 +37,7 @@ const AdminLayout = () => {
     const getSettings = async () => {
       try {
         const response = await adminFetch(
-          "http://localhost:3000/admin/settings",
+          `${import.meta.env.VITE_API_URL}/admin/settings`,
           navigate
         );
 
