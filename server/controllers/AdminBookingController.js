@@ -55,7 +55,8 @@ const UpdateBookingStatus = async (req, res) => {
 
         booking.status = status;
         await booking.save();
-
+console.log("Booking status updated:", status);
+console.log("User email:", booking.user?.email);
         try {
             if (status === "Confirmed") {
                 await sendBookingConfirmedEmail(booking, booking.user);

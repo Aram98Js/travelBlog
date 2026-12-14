@@ -1,13 +1,7 @@
 
-import nodemailer from "nodemailer";
+import { Resend } from "resend";
 
-const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS
-    }
-});
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const emailTranslations = {
     en: {
@@ -24,14 +18,17 @@ const emailTranslations = {
     }
 };
 
-const sendBookingConfirmedEmail = async (booking, user) => {
-
-    const language = emailTranslations[booking.language]
+const getLanguage = (booking) => {
+    return emailTranslations[booking.language]
         ? booking.language
         : "ru";
+};
 
-    await transporter.sendMail({
-        from: process.env.EMAIL_USER,
+const sendBookingConfirmedEmail = async (booking, user) => {
+    const language = getLanguage(booking);
+
+    const { data, error } = await resend.emails.send({
+        from: "Putevye Zametki <onboarding@resend.dev>",
         to: user.email,
         subject: "Your booking has been confirmed!",
         html: `
@@ -43,16 +40,19 @@ const sendBookingConfirmedEmail = async (booking, user) => {
             <p>Thank you for choosing Putevye Zametki!</p>
         `
     });
+
+    if (error) {
+        throw new Error(error.message);
+    }
+
+    return data;
 };
 
 const sendBookingRejectedEmail = async (booking, user) => {
+    const language = getLanguage(booking);
 
-    const language = emailTranslations[booking.language]
-        ? booking.language
-        : "ru";
-
-    await transporter.sendMail({
-        from: process.env.EMAIL_USER,
+    const { data, error } = await resend.emails.send({
+        from: "Putevye Zametki <onboarding@resend.dev>",
         to: user.email,
         subject: "Your booking has been rejected",
         html: `
@@ -62,6 +62,12 @@ const sendBookingRejectedEmail = async (booking, user) => {
             <p>Putevye Zametki</p>
         `
     });
+
+    if (error) {
+        throw new Error(error.message);
+    }
+
+    return data;
 };
 
 export {
