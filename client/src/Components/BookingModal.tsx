@@ -3,6 +3,7 @@ import type { GuideCardProps } from "./GuideCards";
 import { createPortal } from "react-dom";
 import "./bookingModal.scss";
 import { useTranslation } from "react-i18next";
+import Button from "./Button";
 
 interface BookingModalProps {
   selectedCard: GuideCardProps | null;
@@ -22,6 +23,8 @@ interface BookingForm {
 
 const BookingModal = ({selectedCard,isOpen,onClose}: BookingModalProps) => {
   const { i18n } = useTranslation();
+  const [isCreating, setIsCreating] = useState<boolean>(false);
+const [isCreated, setIsCreated] = useState<boolean>(false);
     const [bookingFormData,setBookingFormData] = useState<BookingForm>({
         contactName:"",
         phoneNumber:"",
@@ -46,67 +49,92 @@ setBookingFormData(prev => ({
   if (!isOpen || !selectedCard) return null;
 
 
-const makeBooking = async (evt: React.FormEvent<HTMLFormElement>)=>{
-    evt.preventDefault()
-try {
-    const accessToken = localStorage.getItem("accessToken");
 
-    if (!accessToken) {
-      console.log("User is not authenticated");
-      return;
+const makeBooking = async (evt: React.FormEvent<HTMLFormElement>) => {
+    evt.preventDefault();
+
+    if (isCreating || isCreated) return;
+
+    setIsCreating(true);
+
+    try {
+        const accessToken = localStorage.getItem("accessToken");
+
+        if (!accessToken) {
+            console.log("User is not authenticated");
+            return;
+        }
+
+        const category = selectedCard.category.toLowerCase();
+
+        const postModel = {
+            food: "Food",
+            travel: "Travel",
+            relax: "Relax"
+        }[category];
+
+        if (!postModel) {
+            console.log("Invalid booking category");
+            return;
+        }
+
+        const response = await fetch(
+            `${import.meta.env.VITE_API_URL}/booking`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${accessToken}`
+                },
+                body: JSON.stringify({
+                    category,
+                    post: selectedCard.id,
+                    postModel,
+                    contactName: bookingFormData.contactName,
+                    phoneNumber: bookingFormData.phoneNumber,
+                    address: bookingFormData.address,
+                    quantity: bookingFormData.quantity,
+                    peopleCount: bookingFormData.peopleCount,
+                    date: bookingFormData.date,
+                    endDate: bookingFormData.endDate,
+                    language: i18n.language.split("-")[0]
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            console.log("Booking error:", data);
+            return;
+        }
+
+        console.log("Booking created successfully:", data);
+
+        setIsCreated(true);
+
+        setBookingFormData({
+            contactName: "",
+            address: "",
+            endDate: "",
+            date: "",
+            peopleCount: 1,
+            phoneNumber: "",
+            quantity: 1
+        });
+
+        setTimeout(() => {
+            setIsCreated(false);
+            onClose();
+        }, 800);
+
+    } catch (error) {
+        console.log(error);
+    } finally {
+        setIsCreating(false);
     }
+};
 
-    const category = selectedCard.category.toLowerCase();
-
-    const postModel = {
-      food: "Food",
-      travel: "Travel",
-      relax: "Relax"
-    }[category];
-
-    if (!postModel) {
-      console.log("Invalid booking category");
-      return;
-    }
-  const response  = await fetch( `${import.meta.env.VITE_API_URL}/booking`,{
-    method: "POST",
-    headers:{
-         "Content-Type": "application/json",
-        Authorization: `Bearer ${accessToken}`
-
-    },
-    body:JSON.stringify({
-        category,
-        post: selectedCard.id,
-        postModel,
-      contactName: bookingFormData.contactName,
-phoneNumber: bookingFormData.phoneNumber,
-address:bookingFormData.address,
-quantity: bookingFormData.quantity,
-peopleCount:bookingFormData.peopleCount,
-date: bookingFormData.date,
-endDate: bookingFormData.endDate,
-    language: i18n.language.split("-")[0]
-    })
-  }) 
-  
-  const data = await response.json();
-  console.log(data);
-  
-} catch (error) {
-    console.log(error);
-    
-}
-setBookingFormData({
-  contactName:"",
-  address:"",
-  endDate:"",
-  date:"",
-  peopleCount:0,
-  phoneNumber:"",
-  quantity:0
-})
-}
   return createPortal(
     <div className="overlay" onClick={onClose}>
       <div
@@ -263,13 +291,18 @@ setBookingFormData({
     Cancel
   </button>
 
-  <button
+  <Button
 
     type="submit"
     className="booking-submit"
+    disabled={isCreating || isCreated}
   >
-    Continue
-  </button>
+     {isCreating
+        ? "Creating..."
+        : isCreated
+        ? "Created ✓"
+        : "Continue"}
+  </Button>
 </div>
 </form>
 

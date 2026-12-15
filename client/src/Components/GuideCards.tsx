@@ -73,9 +73,9 @@ const handleReadGuide = ()=>{
 }
 
 const buttonText = {
-    Food: "Order Now",
-    Relax: "Booking Now",
-    Travel: "Booking Now"
+    Food: t("orderNow"),
+    Relax: t("bookingNow"),
+    Travel: t("bookingNow"),
 }
 
 const cardData: GuideCardProps = {

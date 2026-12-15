@@ -574,6 +574,8 @@
     "welcome": "Hello! Nice to see you. How can I help you today?"
   },
   "chatBlocked":"You are blocked.",
-  "writeMessage":"Write Message..."
+  "writeMessage":"Write Message...",
+  "bookingNow":"Booking Now",
+  "orderNow":"Order Now"
 }
 
