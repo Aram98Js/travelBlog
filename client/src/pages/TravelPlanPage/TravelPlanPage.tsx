@@ -1,12 +1,12 @@
 
-interface TravelPlanFormData {
-     title: string;
-    country: string;
-    city: string;
-    startDate: string;
-    endDate: string;
-    days: number;
-}
+// interface TravelPlanFormData {
+//      title: string;
+//     country: string;
+//     city: string;
+//     startDate: string;
+//     endDate: string;
+//     days: number;
+// }
 
 
 
