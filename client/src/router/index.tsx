@@ -35,6 +35,7 @@ import FoodDetails from "../pages/Details/FoodDetails";
 
 import MyBookingsRoute from "../pages/MyBookings/MyboogingRoute";
 import AdminBookings from "../admin/pages/AdminBooking";
+import TravelPlanPage from "../pages/TravelPlanPage/TravelPlanPage";
 
 
 
@@ -121,6 +122,10 @@ const router = createBrowserRouter([
 {
   path:"/my_bookings",
   element: <MyBookingsRoute />
+},
+{
+  path:"/travel-plans",
+  element: <TravelPlanPage/>
 },
       {
         path:"*",

@@ -1,0 +1,106 @@
+
+.travel-plans-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+.travel-plan-form {
+    background: #fff;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 40px;
+
+    h2 {
+        font-size: 24px;
+        margin-bottom: 25px;
+        color: #222;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1;
+
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+
+            &:focus {
+                border-color: #4b79e4;
+            }
+        }
+    }
+
+    .form-row {
+        display: flex;
+        gap: 20px;
+    }
+
+    button {
+        align-self: flex-start;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 8px;
+        background: #4b79e4;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+
+        &:hover {
+            background: #355fc4;
+        }
+    }
+}
+
+.travel-plans {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+@media (max-width: 768px) {
+    .travel-plans {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .travel-plan-form {
+        padding: 20px;
+
+        .form-row {
+            flex-direction: column;
+        }
+
+        button {
+            width: 100%;
+        }
+    }
+
+    .travel-plans {
+        grid-template-columns: 1fr;
+    }
+}
