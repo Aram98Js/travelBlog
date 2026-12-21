@@ -10,7 +10,7 @@ interface TravelPlanFormData {
 
 
 
-import React from 'react'
+// import React from 'react'
 import './travelPlanPage.scss'
 import {useState,useEffect} from 'react'
 import { getTravelPlans, type TravelPlan } from '../../services/travelPlanService'
@@ -21,14 +21,14 @@ const TravelPlanPage = () => {
     const [loading,setLoading] = useState<boolean>(false);
     const [error, setError] = useState<string | null>(null);
     const {t} = useTranslation();
-    const [travelPlanFormData,setTravelPlanFormData] = useState<TravelPlanFormData>({
-        title:"",
-        country:"",
-        city:"",
-        startDate:"",
-        endDate:"",
-        days: 0
-    })
+    // const [travelPlanFormData,setTravelPlanFormData] = useState<TravelPlanFormData>({
+    //     title:"",
+    //     country:"",
+    //     city:"",
+    //     startDate:"",
+    //     endDate:"",
+    //     days: 0
+    // })
     
     useEffect(()=>{
 const fetchTravelPlans = async()=>{
