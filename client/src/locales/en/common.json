@@ -576,6 +576,25 @@
   "chatBlocked":"You are blocked.",
   "writeMessage":"Write Message...",
   "bookingNow":"Booking Now",
-  "orderNow":"Order Now"
+  "orderNow":"Order Now",
+  
+  "createTravelPlan": "Create Travel Plan",
+  "title": "Title",
+  "enterTitle": "Enter title",
+  "country": "Country",
+  "enterCountry": "Enter country",
+  "city": "City",
+  "enterCity": "Enter city",
+  "startDate": "Start Date",
+  "endDate": "End Date",
+ 
+  "noTravelPlans": "No travel plans yet",
+  "startDateRequired": "Please enter a start date",
+  "endDateRequired": "Please enter an end date",
+  "invalidDateRange": "End date cannot be earlier than start date",
+  "pastStartDate": "Start date cannot be in the past",
+  "somethingWentWrong": "Something went wrong",
+  "days": "days"
+
 }
 

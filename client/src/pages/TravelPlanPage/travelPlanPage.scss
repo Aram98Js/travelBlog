@@ -1,8 +1,8 @@
 
-.travel-plans-page {
+.travel-plan-page {
     width: 100%;
     max-width: 1200px;
-    margin: 0 auto;
+    margin: 100px auto;
     padding: 30px 20px;
 }
 
@@ -49,6 +49,12 @@
             &:focus {
                 border-color: #4b79e4;
             }
+            .input-error,
+.form-error {
+    color: #e53935;
+    font-size: 13px;
+    margin-top: 5px;
+}
         }
     }
 

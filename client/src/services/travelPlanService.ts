@@ -4,12 +4,12 @@ export  type TravelPlan = {
     title: string;
     country: string;
     city: string;
-    startDate: Date;
-    endDate: Date;
-    days: number;
+    startDate: string;
+    endDate: string;
+   days: number
 }
 
-const createTravelPlan = async (travelData: TravelPlan)=>{
+const createTravelPlan = async (travelData: CreateTravelPlanData)=>{
 try {
     const token = localStorage.getItem("accessToken");
     const response = await fetch(`${import.meta.env.VITE_API_URL}/create-travel-plan`,{
@@ -114,3 +114,4 @@ try {
 }
 
 export {createTravelPlan,getTravelPlans,updateTravelPlan,deleteTravelPlan}
+export type CreateTravelPlanData = Omit<TravelPlan, "_id">

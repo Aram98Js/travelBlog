@@ -577,6 +577,26 @@
   "chatBlocked":"Вы заблокированы.",
   "writeMessage":"пишите сообщения...",
   "bookingNow":"Бронировать сейчас",
-  "orderNow":"Заказать сейчас"
+  "orderNow":"Заказать сейчас",
+
+  
+  "createTravelPlan": "Создать план путешествия",
+  "title": "Название",
+  "enterTitle": "Введите название",
+  "country": "Страна",
+  "enterCountry": "Введите страну",
+  "city": "Город",
+  "enterCity": "Введите город",
+  "startDate": "Дата начала",
+  "endDate": "Дата окончания",
+ 
+  "noTravelPlans": "Пока нет планов путешествий",
+  "startDateRequired": "Укажите дату начала",
+  "endDateRequired": "Укажите дату окончания",
+  "invalidDateRange": "Дата окончания не может быть раньше даты начала",
+  "pastStartDate": "Дата начала не может быть в прошлом",
+  "somethingWentWrong": "Произошла ошибка",
+  "days": "дней"
+
   
 }
