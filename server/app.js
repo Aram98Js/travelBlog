@@ -60,6 +60,7 @@ import readNotificationRouter from './routers/readNotificationRoute.js';
 import { adminBookingRouter, adminBookingStatusRouter } from './routers/adminBookingRoute.js';
 import dns from "node:dns";
 import getTravelPlanRouter from './routers/TravelPlans/getTravelPlanRouter.js';
+import createTravelPlanRouter from './routers/TravelPlans/createTravelPlanRouter.js';
 dns.setDefaultResultOrder("ipv4first");
 dotenv.config();
 const app = express();
@@ -103,6 +104,7 @@ app.use(readNotificationRouter)
 app.use(adminBookingRouter)
 app.use(adminBookingStatusRouter)
 app.use(getTravelPlanRouter)
+app.use(createTravelPlanRouter)
 
 
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
