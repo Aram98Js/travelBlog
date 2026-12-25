@@ -2,12 +2,18 @@ import React, { useEffect, useState } from 'react';
 import type { TravelPlan } from '../../services/travelPlanService';
 import { getWeather, type WeatherData } from '../../services/weatherService';
 import { useTranslation } from 'react-i18next';
-
+import "./travelPlanCard.scss"
+import i18n from '../../i18n';
+import Button from '../Button';
 interface TravelPlanCardProps {
     plan: TravelPlan;
+    onEdit: (plan: TravelPlan)=> void;
+    onDelete: (id: string)=>void
 }
 
-const TravelPlanCard: React.FC<TravelPlanCardProps> = ({ plan }) => {
+
+
+const TravelPlanCard: React.FC<TravelPlanCardProps> = ({ plan,onEdit,onDelete}) => {
     const { t } = useTranslation();
 
     const [weather, setWeather] = useState<WeatherData | null>(null);
@@ -81,6 +87,7 @@ const TravelPlanCard: React.FC<TravelPlanCardProps> = ({ plan }) => {
                 <p>
                     <span>{t('startDate')}</span>
                     <strong>
+                        
                         {new Date(plan.startDate).toLocaleDateString()}
                     </strong>
                 </p>
@@ -94,7 +101,16 @@ const TravelPlanCard: React.FC<TravelPlanCardProps> = ({ plan }) => {
             </div>
 
             <span className="travel-plan-days">
-                {plan.days} {t('days')}
+                 {t('days')}
+                {plan.days.map(day => (
+    <div >
+        <h4>{new Date(day.date).toLocaleDateString(i18n.language, {
+  day: 'numeric',
+  month: 'long',
+})}-{day.places[0]?.name}</h4>
+      
+    </div>
+))}
             </span>
 
             <div className="travel-plan-weather">
@@ -124,32 +140,39 @@ const TravelPlanCard: React.FC<TravelPlanCardProps> = ({ plan }) => {
                             </p>
                         </div>
 
-                        <div className="weather-forecast">
-                            <h4>Trip forecast</h4>
+                      
+<div className="weather-forecast">
+    <h4>Trip forecast</h4>
 
-                            {weather.forecast.map(day => (
-                                <div
-                                    className="weather-day"
-                                    key={day.date}
-                                >
-                                    <span>
-                                        {new Date(
-                                            `${day.date}T12:00:00`
-                                        ).toLocaleDateString()}
-                                    </span>
+    {weather.forecast.length > 0 ? (
+        weather.forecast.map(day => (
+            <div className="weather-day" key={day.date}>
+                <span>
+                    {new Date(`${day.date}T12:00:00`).toLocaleDateString()}
+                </span>
 
-                                    <span>
-                                        {getWeatherDescription(day.weatherCode)}
-                                    </span>
+                <span>
+                    {getWeatherDescription(day.weatherCode)}
+                </span>
 
-                                    <strong>
-                                        {day.minTemperature}° / {day.maxTemperature}°C
-                                    </strong>
-                                </div>
-                            ))}
-                        </div>
+                <strong>
+                    {day.minTemperature}° / {day.maxTemperature}°C
+                </strong>
+            </div>
+        ))
+    ) : (
+        <p>
+            Forecast is not available for your travel dates yet.
+        </p>
+    )}
+</div>
+
                     </>
                 ) : null}
+            </div>
+            <div className="btnBlock">
+                <Button onClick={()=>onEdit(plan)} className='editBtn'>Edit</Button>
+                <Button onClick={()=>onDelete(plan._id)} className='deleteBtn'>Delete</Button>
             </div>
         </div>
     );

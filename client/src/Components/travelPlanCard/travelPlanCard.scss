@@ -111,4 +111,52 @@
         color: #e53935;
     }
 }
+.btnBlock{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+ 
+button {
+  padding: 9px 18px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+
+  &:active {
+    transform: scale(0.96);
+  }
+
+  &.editBtn {
+    background: linear-gradient(135deg, #5685ed, #3564c8);
+    color: #fff;
+
+    &:hover {
+      background: linear-gradient(135deg, #4775dc, #2854b5);
+      box-shadow: 0 5px 14px rgba(53, 100, 200, 0.3);
+      transform: translateY(-2px);
+    }
+  }
+
+  &.deleteBtn {
+    background: #fff;
+    color: #e53935;
+    border-color: #f2c4c2;
+
+    &:hover {
+      background: #e53935;
+      color: #fff;
+      border-color: #e53935;
+      box-shadow: 0 5px 14px rgba(229, 57, 53, 0.22);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+}
 }

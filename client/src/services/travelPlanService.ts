@@ -1,13 +1,31 @@
 //${import.meta.env.VITE_API_URL}
-export  type TravelPlan = {
+
+
+
+
+export type TravelPlace = {
+    name: string;
+    address: string;
+    post: string | null;
+};
+
+export type TravelDay = {
+    dayNumber: number;
+    date: string;
+    places: TravelPlace[];
+};
+
+export type TravelPlan = {
     _id: string;
     title: string;
     country: string;
     city: string;
     startDate: string;
     endDate: string;
-   days: number
-}
+    days: TravelDay[];
+};
+
+
 
 const createTravelPlan = async (travelData: CreateTravelPlanData)=>{
 try {
@@ -30,7 +48,8 @@ try {
 return data;
   
 } catch (error) {
-    console.log(error)
+    console.log(error);
+    throw error;
 }
 }
 
@@ -59,33 +78,34 @@ return data.travelPlan
 
 }
 
-const updateTravelPlan = async(id: string,data: Partial<TravelPlan>)=>{
 
-    try {
-          const token = localStorage.getItem("accessToken");
-    const response = await fetch(`${import.meta.env.VITE_API_URL}/update-travel-plan/${id}`,{
-        method:"PATCH",
-        headers:{
-            "Content-Type": "application/json",
-            authorization: `Bearer ${token}`
-        },
-        body:JSON.stringify(data)
-    })
-    const dataRes = await response.json();
-    if(!response.ok){
-        throw new Error(dataRes.msg || "Failed to update travel plan");
-        
-    } 
-return dataRes
-    
-    } catch (error) {
-       console.log(error);
-        
+const updateTravelPlan = async (
+  id: string,
+  data: Partial<TravelPlan>
+) => {
+  const token = localStorage.getItem("accessToken");
+
+  const response = await fetch(
+    `${import.meta.env.VITE_API_URL}/updated-travel-plans/${id}`,
+    {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        authorization: `Bearer ${token}`
+      },
+      body: JSON.stringify(data)
     }
+  );
 
- 
+  const dataRes = await response.json();
 
-}
+  if (!response.ok) {
+    throw new Error(dataRes.msg || "Failed to update travel plan");
+  }
+
+  return dataRes;
+};
+
 
 const deleteTravelPlan = async(id: string)=>{
 try {
@@ -93,7 +113,7 @@ try {
   const response = await fetch(`${import.meta.env.VITE_API_URL}/delete-travel-plan/${id}`,{
      method: "DELETE",
     headers: {
-     "Content-Type":"application/json",
+   
      authorization: `Bearer ${token}`
     }
   })
