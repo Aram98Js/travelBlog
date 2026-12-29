@@ -83,7 +83,7 @@ href: "/relax"
     })
   }
   return (
-    <footer className="footer" data-aos="fade-up" data-aos-duration="1000">
+    <footer className="footer"  >
 
       <div className="footer-container">
 

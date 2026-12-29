@@ -20,9 +20,9 @@ const PostModalForUser = ({post,isOpen,onClose,onBookNow}:PostModalForUserProps)
   <div className="user-modal" onClick={(e)=>e.stopPropagation()}>
 
     <Button className='handleClose' onClick={onClose}>×</Button>
-  <span className={`${post.category === "Travel"?"travelCategoryBadge":post.category ==="Food"?"FoodCategoryBadge":"RelaxCategoryBadge"}`}>
+  <h4 className={`${post.category === "Travel"?"travelCategoryBadge":post.category ==="Food"?"FoodCategoryBadge":"RelaxCategoryBadge"}`}>
     {post.category ==="Travel"?"Travel":post.category === "Food"?"Food":"Relax"}
-  </span>
+  </h4>
 
     <img src={post.image}/>
 
@@ -33,11 +33,31 @@ const PostModalForUser = ({post,isOpen,onClose,onBookNow}:PostModalForUserProps)
         📍 {post.location.city} , {post.location.country}
       </div>
 
-      <div className="stats">
-        ❤️ Likes {post.likesCount}
-        👁 Views {post.viewsCount}
-        💬 Comments {post.commentCount}
-      </div>
+     <div className="statsGridItems">
+  <span className="stat-item likes">
+    <span className="stat-icon">❤️</span>
+    <span className="stat-info">
+      <strong>{post.likesCount}</strong>
+      <small>Likes</small>
+    </span>
+  </span>
+
+  <span className="stat-item views">
+    <span className="stat-icon">👁</span>
+    <span className="stat-info">
+      <strong>{post.viewsCount}</strong>
+      <small>Views</small>
+    </span>
+  </span>
+
+  <span className="stat-item comments">
+    <span className="stat-icon">💬</span>
+    <span className="stat-info">
+      <strong>{post.commentCount}</strong>
+      <small>Comments</small>
+    </span>
+  </span>
+</div>
 
       <p>{post.description}</p>
       <p>{formatPrice(post.price,currency,rates)}</p>

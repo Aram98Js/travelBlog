@@ -180,6 +180,20 @@ const handleEdit = (plan: TravelPlan) => {
     setError(null);
 };
 
+const handleCancelEdit = ()=>{
+    setEditingPlanId(null);
+    setTravelPlanFormData({
+        city:"",
+        country:"",
+        days:[],
+        endDate:"",
+        startDate:"",
+        title:""
+    })
+
+    setErrors({});
+    setError(null);
+}
 
     const handleChange = (evt: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value } = evt.target;
@@ -452,14 +466,15 @@ const handleDelete = async (id: string) => {
                             />
                         </div>
 
-                        <button
+                        <Button
                             type="button"
+                            className='removeBtn'
                             onClick={() =>
                                 removePlace(day.dayNumber, index)
                             }
                         >
-                            Remove
-                        </button>
+                            {t("buttonsText.remove")}
+                        </Button>
                     </div>
                 ))}
 
@@ -479,9 +494,13 @@ const handleDelete = async (id: string) => {
                     >
                         {loading
                             ? t('loading')
-                            : t('createTravelPlan')}
+                            : editingPlanId?  
+                            t('saveTravelPlan')
+                            :t('createTravelPlan')}
                     </Button>
-
+                    {editingPlanId && (
+                    <Button type='button' onClick={handleCancelEdit} className='cancelBtn'>{t("buttonsText.cancel")}</Button>
+                    )}
                 </form>
             </div>
 

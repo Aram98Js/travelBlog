@@ -110,89 +110,132 @@ if (!savedPosts.includes(id)) {
     localStorage.setItem("savedPosts",JSON.stringify(savedPosts))
 }
 }
+
 return (
-
     <>
-    
-<div  className="guide-card">
-    <div className="guide-card-image">
-        <img 
-            src={image}
-            alt={title}
-        />
-        <div className="badges">
-            {
-                isNew &&
-                <span className="new">
-                    {t("travelGuidesTexts.new")}
-                </span>
-            }
-            {
-                isPopular &&
-                <span className="popular">
-                      {t("travelGuidesTexts.popular")}
-                </span>
-            }
-        </div>
-        <Button disabled={isSave} onClick={() =>actionSaveData(category,id)} className={`saved-btn ${isSave?"save":""}`}>
-            {isSave?"❤":"🤍"}
-        </Button>
+        <article className={`guide-card ${category.toLowerCase()}-card`}>
 
+            {/* IMAGE SECTION */}
+            <div className="guide-card-image">
+                <img src={image} alt={title} />
 
-    </div>
-    
-    {category === "Travel" && <Map />}
-    <div className="guide-card-content">
-        <div className="card-meta">
-            <span>
-                📍 {city},{country}
-            </span>
-            <span>
-                ⭐ {rating}
-            </span>
-        </div>
-        <h3>
-            {title}
-        </h3>
-        <p>
-            {description}
-        </p>
-        <p>
-            {formatPrice(price,currency,rates)}
-        </p>
-        <div className="card-footer">
-            <div className="stats">
-                <span>
-                    👁 {views}
-                </span>
-                <span>
-                    ❤️ {likes}
-                </span>
+                <div className="image-overlay"></div>
 
+                <div className="badges">
+                    {isNew && (
+                        <span className="new">
+                            {t("travelGuidesTexts.new")}
+                        </span>
+                    )}
+
+                    {isPopular && (
+                        <span className="popular">
+                            {t("travelGuidesTexts.popular")}
+                        </span>
+                    )}
+                </div>
+
+                <Button
+                    disabled={isSave}
+                    onClick={() => actionSaveData(category, id)}
+                    className={`saved-btn ${isSave ? "save" : ""}`}
+                >
+                    {isSave ? "❤" : "🤍"}
+                </Button>
+
+                <div className="image-category">
+                    {category}
+                </div>
             </div>
-<div className="buttonsBlock">
-  <Button onClick={()=>handleBooking(cardData)} className="OrderBtn">
-                {buttonText[category as keyof typeof buttonText]}
-            </Button>
-            <Button onClick = {handleReadGuide} className="read-btn">
-               {t("ViewDetails")}
-            </Button>
-</div>
-          
-        </div>
-    </div>
- 
-</div>
-   {isModalOpen && (
-  <BookingModal
-    selectedCard={selectedCard}
-    isOpen={isModalOpen}
-    onClose={() => setIsModalOpen(false)}
-  />
-)}
-    </>
 
-)
+            {/* CARD CONTENT */}
+            <div className="guide-card-content">
+
+                {/* LOCATION AND RATING */}
+                <div className="card-meta">
+                    <span className="card-location">
+                        <span>📍</span>
+                        {city}, {country}
+                    </span>
+
+                    <span className="card-rating">
+                        ⭐ {rating}
+                    </span>
+                </div>
+
+                {/* TITLE AND DESCRIPTION */}
+                <div className="card-main-info">
+                    <h3>{title}</h3>
+
+                    <p>{description}</p>
+                </div>
+
+                {/* MAP */}
+                {category === "Travel" && (
+                    <div className="guide-card-map">
+                        <div className="map-heading">
+                            <span>Explore location</span>
+                            <span>⌖</span>
+                        </div>
+
+                        <Map />
+                    </div>
+                )}
+
+                {/* PRICE */}
+                <div className="card-price">
+                    <span className="price-label">
+                        {t("postDetails.Price")}
+                    </span>
+
+                    <strong>
+                        {formatPrice(price, currency, rates)}
+                    </strong>
+                </div>
+
+                {/* FOOTER */}
+                <div className="card-footer">
+
+                    <div className="stats">
+                        <span>
+                            <span>👁</span> {views}
+                        </span>
+
+                        <span>
+                            <span>♥</span> {likes}
+                        </span>
+                    </div>
+
+                    <div className="buttonsBlock">
+                        <Button
+                            onClick={() => handleBooking(cardData)}
+                            className="OrderBtn"
+                        >
+                            {buttonText[category as keyof typeof buttonText]}
+                        </Button>
+
+                        <Button
+                            onClick={handleReadGuide}
+                            className="read-btn"
+                        >
+                            {t("ViewDetails")}
+                        </Button>
+                    </div>
+
+                </div>
+            </div>
+        </article>
+
+        {isModalOpen && (
+            <BookingModal
+                selectedCard={selectedCard}
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+            />
+        )}
+    </>
+);
+
 
 }
 

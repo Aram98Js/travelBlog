@@ -216,94 +216,130 @@ const PostDetails = () => {
   />
 </Helmet>
  <main className="post-details">
+  <div className="post-details__hero">
+    <img src={post.image} alt={post.title} />
 
-      <div className="post-details__image">
-        <img src={post.image} alt={post.title} />
+    <div className="post-details__hero-overlay">
+      <span className="post-category">{postModel}</span>
+      <h1>{post.title}</h1>
+
+      {post.location && (
+        <p className="post-location">
+          📍 {post.location.city}, {post.location.country}
+        </p>
+      )}
+    </div>
+  </div>
+
+  <div className="post-details__body">
+    <section className="post-details__intro">
+      {post.short_description && (
+        <h3>{post.short_description}</h3>
+      )}
+
+      <div className="post-stats">
+        <div className="post-stat">
+          <span>👁</span>
+          <strong>{post.viewsCount ?? 0}</strong>
+          <small>Views</small>
+        </div>
+
+        <div className="post-stat">
+          <span>❤️</span>
+          <strong>{post.likesCount ?? 0}</strong>
+          <small>Likes</small>
+        </div>
+
+        <div className="post-stat">
+          <span>💬</span>
+          <strong>{post.commentCount ?? 0}</strong>
+          <small>Comments</small>
+        </div>
       </div>
 
-      <div className="post-details__content">
-
-        <span className="post-category">
-          {postModel}
-        </span>
-
-        <h1>{post.title}</h1>
-
-        {post.short_description && (
-          <h3>{post.short_description}</h3>
-        )}
-
-        {post.location && (
-          <p className="post-location">
-            📍 {post.location.city}, {post.location.country}
-          </p>
-        )}
-
-        <div className="post-stats">
-          <span>👁 {post.viewsCount ?? 0}</span>
-          <span>❤️ {post.likesCount ?? 0}</span>
-          <span>💬 {post.commentCount ?? 0}</span>
+      {post.price != null && (
+        <div className="post-price">
+          <span>{t("postDetails.Price")}</span>
+          <strong>{post.price}</strong>
         </div>
+      )}
+    </section>
 
-        {post.price != null && (
-          <p className="post-price">
-            {t("postDetails.Price")} {post.price}
-          </p>
-        )}
+    <section className="post-description">
+      <span className="post-details__eyebrow">DISCOVER MORE</span>
+      <h2>{t("postDetails.Description")}</h2>
+      <p>{post.description}</p>
+    </section>
 
-        <div className="post-description">
-          <h2> {t("postDetails.Description")}</h2>
-          <p>{post.description}</p>
-        </div>
+    {post.createdAt && (
+      <p className="post-date">
+        {t("postDetails.Published")}{" "}
+        {new Date(post.createdAt).toLocaleDateString("hy-AM")}
+      </p>
+    )}
 
-        {post.createdAt && (
-          <p className="post-date">
-           {t("postDetails.Published")}{" "}
-            {new Date(post.createdAt).toLocaleDateString("hy-AM")}
-          </p>
-        )}
-
-        <section className="reviews-section">
-
+    <section className="reviews-section">
+      <div className="reviews-heading">
+        <div>
+          <span className="post-details__eyebrow">COMMUNITY</span>
           <h2>{t("postDetails.UserRatings")}</h2>
+        </div>
 
-          <div className="review-summary">
-            <strong>⭐ {averageRating} / 5</strong>
-            <span>{totalReviews} {t("postDetails.Rating")}</span>
-          </div>
+        <div className="review-summary">
+          <strong>⭐ {averageRating} / 5</strong>
+          <span>
+            {totalReviews} {t("postDetails.Rating")}
+          </span>
+        </div>
+      </div>
 
-          <Rating
-            postId={post._id}
-            postModel={postModel}
-            onReviewAdded={getReviews}
-          />
+      <div className="rating-form">
+        <Rating
+          postId={post._id}
+          postModel={postModel}
+          onReviewAdded={getReviews}
+        />
+      </div>
 
-          <div className="reviews-list">
-            {reviews.length === 0 ? (
-              <p>{t("postDetails.anyRatings")}</p>
-            ) : (
-              reviews.map((review) => (
-                <article
-                  className="review-card"
-                  key={review._id}
-                >
+      <div className="reviews-list">
+        {reviews.length === 0 ? (
+          <p>{t("postDetails.anyRatings")}</p>
+        ) : (
+          reviews.map((review) => (
+            <article
+              className="review-card"
+              key={review._id}
+            >
+              <div className="review-card__header">
+                <div className="review-avatar">
+                  {review.user?.image ? (
+                    <img
+                      src={review.user.image}
+                      alt={review.user.username}
+                    />
+                  ) : (
+                    <span>
+                      {(review.user?.username ?? "Օ").charAt(0).toUpperCase()}
+                    </span>
+                  )}
+                </div>
+
+                <div>
                   <h4>
                     {review.user?.username ?? "Օգտատեր"}
                   </h4>
+                  <p>{"⭐".repeat(review.rating)}</p>
+                </div>
+              </div>
 
-                  <p>
-                    {"⭐".repeat(review.rating)}
-                  </p>
-
-                  <p>{review.text}</p>
-                </article>
-              ))
-            )}
-          </div>
-
-        </section>
+              <p className="review-card__text">{review.text}</p>
+            </article>
+          ))
+        )}
       </div>
-    </main>
+    </section>
+  </div>
+</main>
     </Fragment>
    
   );

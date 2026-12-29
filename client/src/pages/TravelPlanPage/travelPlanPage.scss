@@ -7,16 +7,17 @@
 }
 
 .travel-plan-form {
-    background: #fff;
+    background: var(--bg-color);
     padding: 30px;
     border-radius: 16px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
     margin-bottom: 40px;
+    border: 1px solid var(--border-color);
 
     h2 {
         font-size: 24px;
         margin-bottom: 25px;
-        color: #222;
+        color: var(--text-color,#222);
     }
 
     form {
@@ -34,16 +35,18 @@
         label {
             font-size: 14px;
             font-weight: 600;
-            color: #333;
+            color: var(--text-color,#333);
         }
 
         input {
             width: 100%;
             padding: 12px 14px;
             border: 1px solid #ddd;
+            background: var(--input-bg);
             border-radius: 8px;
             font-size: 15px;
             outline: none;
+            color: var(--text-color);
             transition: border-color 0.2s;
 
             &:focus {
@@ -77,6 +80,10 @@
 
         &:hover {
             background: #355fc4;
+        }
+        &.cancelBtn{
+            background: #e3c505;
+            color: #fff;
         }
     }
 }

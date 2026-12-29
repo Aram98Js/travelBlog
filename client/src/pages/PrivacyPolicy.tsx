@@ -211,8 +211,7 @@ const PrivacyPolicy = () => {
             <div className="privacy-section__number">07</div>
 
             <div className="privacy-section__body">
-              <h2><h2>{t("privacyPolicy.header.one_dot_seven")}</h2></h2>
-
+             <h2>{t("privacyPolicy.header.one_dot_seven")}</h2>
               <p>
                 <strong>7.1.</strong>  {t("privacyPolicy.paragraph.one_dot_seven")}
               </p>

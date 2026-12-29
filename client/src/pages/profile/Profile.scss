@@ -196,6 +196,59 @@ gap: 15px;
 
 }
 
+.travel-plans-link {
+    margin-top: 35px;
+    padding: 25px 30px;
+  width: 74%;
+    margin-left: 13%;
+    background: var(--bg-color);
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+  border: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    h2 {
+        margin-bottom: 8px;
+        color:var(--text-color,#26344a);
+    }
+
+    p {
+        color: #777;
+        margin: 0;
+    }
+
+
+
+    .travel-plans-btn {
+        background: linear-gradient(135deg, #5685ed, #3564c8);
+        color: #fff;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        cursor: pointer;
+
+        box-shadow: 0 4px 12px rgba(53, 100, 200, 0.2);
+        transition: all 0.3s ease;
+
+        &:hover {
+            background: linear-gradient(135deg, #4775dc, #2854b5);
+            box-shadow: 0 7px 18px rgba(53, 100, 200, 0.3);
+            transform: translateY(-3px);
+        }
+
+        &:active {
+            transform: scale(0.96);
+        }
+    }
+
+}
+
 
 
 .stat-card {
@@ -244,4 +297,10 @@ gap: 15px;
       grid-template-columns: 1fr;
     }
   }
+}
+@media (max-width: 600px) {
+    .travel-plans-link {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }

@@ -320,7 +320,19 @@ return (
 
 
       </div>
+<div className="travel-plans-link">
+    <div>
+        <h2>{t("myTravelPlans.title")}</h2>
+        <p>{t("myTravelPlans.description")}</p>
+    </div>
 
+    <Button
+        onClick={() => navigate("/travel-plans")}
+        className="travel-plans-btn"
+    >
+        {t("myTravelPlans.button")}
+    </Button>
+</div>
 
     </div>
 </>

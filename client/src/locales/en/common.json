@@ -403,7 +403,9 @@
     "buttonsText":{
 "edit":"Edit",
 "delete":"Delete",
-"view":"View"
+"view":"View",
+"cancel":"Cancel",
+"remove":"Remove"
 },
   "dashboard": "Dashboard",
   "adminFood": "Food",
@@ -579,6 +581,7 @@
   "orderNow":"Order Now",
   
   "createTravelPlan": "Create Travel Plan",
+  "saveTravelPlan":"Save Travel Plan",
   "title": "Title",
   "enterTitle": "Enter title",
   "country": "Country",
@@ -594,7 +597,27 @@
   "invalidDateRange": "End date cannot be earlier than start date",
   "pastStartDate": "Start date cannot be in the past",
   "somethingWentWrong": "Something went wrong",
-  "days": "days"
+ 
+  "days": "days",
+"myTravelPlans": {
+  "title": "My Travel Plans",
+  "description": "Create and manage your travel plans.",
+  "button": "View Plans"
+},
+
+  "authPage": {
+    "brand": {
+      "subtitle": "TRAVEL • FOOD • RELAX"
+    },
+    "visual": {
+      "eyebrow": "YOUR NEXT JOURNEY STARTS HERE",
+      "title": "Discover the world. Create your story.",
+      "description": "Explore beautiful destinations, discover new experiences and keep your favorite travel memories in one place.",
+      "caption": "Explore more. Experience more.",
+      "footer": "© Putevye Zametki",
+      "footerCaption": "Travel with inspiration"
+    }
+  }
 
 }
 

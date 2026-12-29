@@ -171,8 +171,8 @@ const TravelPlanCard: React.FC<TravelPlanCardProps> = ({ plan,onEdit,onDelete}) 
                 ) : null}
             </div>
             <div className="btnBlock">
-                <Button onClick={()=>onEdit(plan)} className='editBtn'>Edit</Button>
-                <Button onClick={()=>onDelete(plan._id)} className='deleteBtn'>Delete</Button>
+                <Button onClick={()=>onEdit(plan)} className='editBtn'>{t("buttonsText.edit")}</Button>
+                <Button onClick={()=>onDelete(plan._id)} className='deleteBtn'>{t("buttonsText.delete")}</Button>
             </div>
         </div>
     );

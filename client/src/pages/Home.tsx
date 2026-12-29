@@ -158,7 +158,7 @@ property="og:type"
 content="website"
 />
     </Helmet>
-<section>
+<section className="home-page">
       <div className="Home_Container">
         <h1>{t("travelHeader")}</h1>
         <p>{t("travelParagraph")}</p>

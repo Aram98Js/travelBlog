@@ -46,41 +46,33 @@ href: "/relax"
 
 
 
-  return (
-    <header>
+  
+return (
+  <header className="site-header">
+    <div className="header-logo">
+      <Logo />
+    </div>
 
-<Logo />
+    <nav className="header-nav">
+      <ol>
+        {linkData.map((links, id) => (
+          <li key={id}>
+            <Link to={links.href}>{links.link}</Link>
+          </li>
+        ))}
+      </ol>
+    </nav>
 
-       <ol>
-        {linkData.map((links,id)=>{
-        return(
-
-          <li key={id}> <Link to={links.href}>{links.link}</Link></li>
-        )
-        })}
-       </ol>
-
-    
-
-
-      <div className="socialBlock">
-        {socialData.map((item,index)=>{
-          return(
-            <Link key={index} to={item.href}>
-               <img src={item.imgUrl} alt={item.link} />
-               <span>{item.name}</span>
-            </Link>
-          )
-        })}
-      </div>
-
-
-
-
-
-
-    </header>
-  )
+    <div className="socialBlock">
+      {socialData.map((item, index) => (
+        <Link key={index} to={item.href}>
+          <img src={item.imgUrl} alt={item.link} />
+          <span>{item.name}</span>
+        </Link>
+      ))}
+    </div>
+  </header>
+);
 }
 
 export default Header
