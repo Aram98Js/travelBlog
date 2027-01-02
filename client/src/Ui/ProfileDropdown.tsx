@@ -99,156 +99,146 @@ const ProfileDropdown = ({user_data, logOutFunc, changeLangFunc, darkTheme, chan
     getData()
   }, [])
 
-  return (
-    <div className={`profile-dropdown ${toggle ? "active" : ""}`}>
+ 
+return (
+  <div className={`profile-dropdown ${toggle ? "active" : ""}`}>
 
-      <Button onClick={handleToggle} className='toggleBtn'>{toggle ? <ChevronRight /> : <ChevronLeft />}</Button>
+    <Button onClick={handleToggle} className="toggleBtn">
+      {toggle ? <ChevronRight /> : <ChevronLeft />}
+    </Button>
 
-      <div className="profile-header">
-
+    {/* Profile Header */}
+    <div className="profile-header">
+      <div className="profile-avatar-wrapper">
         <img
           src={user_data.image ?? Man}
           alt="user"
           className="avatar"
         />
-
-        <div className="user-info">
-
-          <h3>
-            {user_data.username}
-          </h3>
-
-          <span>
-            {user_data.email}
-          </span>
-
-        </div>
-
+        <span className="profile-online-indicator"></span>
       </div>
 
+      <div className="user-info">
+        <h3>{user_data.username}</h3>
+        <span>{user_data.email}</span>
+      </div>
+    </div>
 
+    <div className="profile-menu">
 
-      <div className="profile-menu">
-
+      {/* Navigation */}
+      <div className="menu-section">
+        <p className="section-title">MENU</p>
 
         <div className="menu-item active">
-
           <UserRound />
-
-     
-  <Link
-    className="ProfileLink"
-    to={`/profile/${user_data._id}`}
-  >
-    <span>
-      {t("profileText")}
-    </span>
-  </Link>
-
-
-
-   
-
+          <Link
+            className="ProfileLink"
+            to={`/profile/${user_data._id}`}
+          >
+            <span>{t("profileText")}</span>
+          </Link>
         </div>
 
-
-
         <div className="menu-item">
-
           <Settings />
-
-          <Link className='settingLink' to="/settings">
+          <Link className="settingLink" to="/settings">
             {t("settingText")}
           </Link>
-
-
-
         </div>
 
         <div className="menu-item">
-
           <CalendarCheck />
-
-          <Link className='BookingLink' to="/my_bookings">
-           {t("myBooking.bookingHeadingTwo")}
+          <Link className="BookingLink" to="/my_bookings">
+            {t("myBooking.bookingHeadingTwo")}
           </Link>
-
-
-
         </div>
 
-
-
         <div className="menu-item savingActions">
-
-          <div className='linkAndIcon'>
+          <div className="linkAndIcon">
             <Save />
-            <Link className='saveLink' to="/saved">
-               {t("save_posts")}
+            <Link className="saveLink" to="/saved">
+              {t("save_posts")}
             </Link>
           </div>
 
-          <p>
-            {saveNumber}
-          </p>
-
-
-
+          <span className="menu-counter">{saveNumber}</span>
         </div>
-
-
 
         <div className="menu-item notification">
           <Bell />
-          <Button onClick={() => moveToNotificationPage("notification")} className='notificationBtn'>
+
+          <Button
+            onClick={() => moveToNotificationPage("notification")}
+            className="notificationBtn"
+          >
             {t("notificationText")}
-
           </Button>
-          <div className='badge'>
 
-            {notifyData}
-          </div>
+          <span className="menu-counter">{notifyData}</span>
         </div>
-        <div className="menu-item light_dark_theme">
+      </div>
 
-          <Button className={`themeBtn ${darkTheme ? "dark" : "light"}`} onClick={handleChangeTheme}>
+      {/* Preferences */}
+      <div className="preferences-section">
+
+        <p className="section-title">PREFERENCES</p>
+
+        <div className="preference-item light_dark_theme">
+          <div className="preference-label">
+            <span className="preference-icon">
+              <Settings />
+            </span>
+            <span>{darkTheme ? t("themeText.light") : t("themeText.dark")}</span>
+          </div>
+
+          <Button
+            className={`themeBtn ${darkTheme ? "dark" : "light"}`}
+            onClick={handleChangeTheme}
+          >
             {darkTheme ? t("themeText.light") : t("themeText.dark")}
           </Button>
         </div>
 
+        <div className="preference-item Language">
+          <div className="preference-label">
+            <span className="preference-icon">
+              <Globe />
+            </span>
+            <span>{t("languageText")}</span>
+          </div>
 
-        <div className="menu-item Language">
+          <div className="language-flags">
+            <Button onClick={() => changeLangFunc("hy")} className="flags">
+              <img src={Armenia} alt="Armenian" />
+            </Button>
 
-          <Globe />
+            <Button onClick={() => changeLangFunc("ru")} className="flags">
+              <img src={Russia} alt="Russian" />
+            </Button>
 
-
-          <span>
-            {t("languageText")}
-          </span>
-
-
-          <Button onClick={() => changeLangFunc("hy")} className='flags'><img src={Armenia} alt="" /></Button>
-          <Button onClick={() => changeLangFunc("ru")} className='flags'><img src={Russia} alt="" /></Button>
-          <Button onClick={() => changeLangFunc("en")} className='flags'><img src={USA} alt="" /></Button>
-
-
+            <Button onClick={() => changeLangFunc("en")} className="flags">
+              <img src={USA} alt="English" />
+            </Button>
+          </div>
         </div>
 
-<CurrencySelector />
-
-        <div onClick={logOutFunc} className="menu-item logout">
-
-
-          <LogOut />
-          {t("logoutText")}
+        <div className="currency-preference">
+          <CurrencySelector />
         </div>
-
 
       </div>
 
+      {/* Logout */}
+      <div onClick={logOutFunc} className="logout">
+        <LogOut />
+        <span>{t("logoutText")}</span>
+      </div>
 
     </div>
-  )
+  </div>
+)
+
 }
 
 export default ProfileDropdown
