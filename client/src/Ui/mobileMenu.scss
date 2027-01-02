@@ -1,112 +1,225 @@
-@mixin flexPos(){
-display: flex;
-justify-content: flex-start;
-align-items: center;
+
+@mixin flexPos {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .mobile-menu {
   position: fixed;
   top: 0;
-  left: -100%;
+  left: -320px;
+
   width: 300px;
-  height: 100vh;
-  padding: 30px;
-  background-color: var(--bg-color);
-  box-shadow: -5px 0 20px rgba(0, 0, 0, 0.15);
-  transition: left 0.3s ease;
+  height: 100dvh;
+  padding: 35px 24px 25px;
+
+  display: flex;
+  flex-direction: column;
+
+  background: var(--card-bg);
+  border-right: 1px solid var(--border-color);
+  box-shadow: 15px 0 45px rgba(0, 0, 0, 0.16);
+
   z-index: 1000;
- display: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  transition:
+    left 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.4s ease;
+
+  visibility: hidden;
+
   &.active {
     left: 0;
+    visibility: visible;
   }
 
-  &__close {
-    display: block;
-    margin-left: auto;
+  /* LOGO */
 
-    border: none;
-    background: transparent;
+  .logoBlock {
+    width: 125px;
+    height: 125px;
+    flex-shrink: 0;
 
-    font-size: 35px;
-    cursor: pointer;
+    margin: 0 auto 35px;
+
+    background-image: url("../../public/originalIconwithpng.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
   }
+
+  /* NAVIGATION */
 
   &__nav {
     display: flex;
     flex-direction: column;
-    gap: 25px;
+    gap: 9px;
 
-    margin-top: 50px;
+    width: 100%;
 
     a {
-      color: var(--text-color,#222);
+      position: relative;
+
+      display: flex;
+      align-items: center;
+
+      min-height: 49px;
+      padding: 0 17px;
+
+      border-radius: 13px;
+
+      color: var(--text-color);
       text-decoration: none;
-      font-size: 20px;
+      font-size: 16px;
+      font-weight: 500;
+
+      transition: all 0.25s ease;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+
+        width: 3px;
+        height: 0;
+
+        background: #C49A55;
+        border-radius: 5px;
+
+        transform: translateY(-50%);
+        transition: height 0.25s ease;
+      }
 
       &:hover {
-        color: #777;
+        color: #C49A55;
+        background: rgba(196, 154, 85, 0.10);
+        padding-left: 23px;
+
+        &::before {
+          height: 22px;
+        }
       }
     }
   }
-  .logoBlock{
-    width: 100px;
-    height: 100px;
-    background-image: url("../../public/originalIconwithpng.png");
-    background-repeat: no-repeat;
-    background-size: cover;
-  }
-  .socialBlock{
-  position: relative;
-  @include flexPos();
-  gap: 25px;
-  width: 100%;
-  a{
-    position: relative;
-    color:#686666;
-    span{
-      position: absolute;
-      top: -15px;
-      left: -25px;
-      transition: all 0.5s ease;
-      opacity: 0;
-      visibility: hidden;
-      background-color: #fff;
-      padding: 5px;
-      border-radius: 10px;
-    }
-    &:hover{
-      span{
-        transform: translateY(-15px);
-        opacity: 1;
-        visibility: visible;
+
+  /* SOCIAL LINKS */
+
+  .socialBlock {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+
+    width: 100%;
+
+    margin-top: auto;
+    padding-top: 25px;
+
+    border-top: 1px solid var(--border-color);
+
+    a {
+      position: relative;
+
+      width: 42px;
+      height: 42px;
+
+      @include flexPos();
+
+      border: 1px solid var(--border-color);
+      border-radius: 13px;
+
+      background: var(--hover-bg);
+
+      transition: all 0.25s ease;
+
+      img {
+        width: 21px;
+        height: 21px;
+        object-fit: contain;
+      }
+
+      span {
+        position: absolute;
+        bottom: 52px;
+        left: 50%;
+
+        transform: translate(-50%, 5px);
+
+        padding: 6px 10px;
+
+        border-radius: 7px;
+
+        background: #183D35;
+        color: #fff;
+
+        font-size: 11px;
+        white-space: nowrap;
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition: all 0.25s ease;
+      }
+
+      &:hover {
+        transform: translateY(-3px);
+        border-color: #C49A55;
+        background: rgba(196, 154, 85, 0.12);
+
+        span {
+          opacity: 1;
+          visibility: visible;
+          transform: translate(-50%, 0);
+        }
       }
     }
   }
-}
-}
-@media screen and (max-width: 999px) {
- .mobile-menu{
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
- } 
-}
 
+  /* SCROLLBAR */
 
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
 
-@media screen and (max-width: 880px) {
- .mobile-menu{
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
- } 
+  &::-webkit-scrollbar-thumb {
+    background: #C49A55;
+    border-radius: 10px;
+  }
 }
 
+/* RESPONSIVE */
+@media screen and (min-width: 1000px) {
+  .mobile-menu {
+    display: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
 
-@media screen and (max-width: 768px) {
- .mobile-menu{
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
- } 
+@media (max-width: 480px) {
+  .mobile-menu {
+    width: min(300px, 85vw);
+    left: -100%;
+    padding: 28px 20px 22px;
+
+    &.active {
+      left: 0;
+    }
+
+    .logoBlock {
+      width: 110px;
+      height: 110px;
+      margin-bottom: 25px;
+    }
+
+    &__nav a {
+      min-height: 46px;
+      font-size: 15px;
+    }
+  }
 }
