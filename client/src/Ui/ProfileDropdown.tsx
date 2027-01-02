@@ -128,7 +128,7 @@ return (
 
       {/* Navigation */}
       <div className="menu-section">
-        <p className="section-title">MENU</p>
+        <p className="section-title">{t("menu")}</p>
 
         <div className="menu-item active">
           <UserRound />
@@ -182,7 +182,7 @@ return (
       {/* Preferences */}
       <div className="preferences-section">
 
-        <p className="section-title">PREFERENCES</p>
+        <p className="section-title">{t("preferences")}</p>
 
         <div className="preference-item light_dark_theme">
           <div className="preference-label">

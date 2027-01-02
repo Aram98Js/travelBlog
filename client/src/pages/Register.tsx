@@ -347,7 +347,7 @@ country.isoCode !== "AZ" &&
 
         <div className="auth-form-heading">
           <span className="auth-eyebrow">
-            CREATE YOUR ACCOUNT
+            {t("createYourAccount")}
           </span>
 
           <h2 className="register__title">

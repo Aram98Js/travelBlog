@@ -11,6 +11,7 @@ import formatPrice from "../utils/formatPrice";
 import useCurrency from "../hooks/useCurrency";
 import type { GuideCardProps } from "./GuideCards";
 import BookingModal from "./BookingModal";
+import { useTranslation } from "react-i18next";
 
 interface PostCardProps {
   post: Post;
@@ -28,6 +29,7 @@ const [bookingOpen, setBookingOpen] = useState(false);
 const [selectedCard, setSelectedCard] = useState<GuideCardProps | null>(null);
 const [openModal,setOpenModal] = useState<boolean>(false) 
   const { currency, rates } = useCurrency();
+  const {t} = useTranslation()
 const [textAreaData,setTextAreaData] = useState<TextArea>({
 textArea: ""
 })
@@ -208,12 +210,12 @@ const handleBookNow = (post: UserPostData) => {
         className="sendCommentBtn"
         onClick={() => sendComment(post._id)}
       >
-        Send Comment
+       {t("sendComment")}
       </Button>
       <Button onClick={()=> {
          handleViewCount(post._id,post.category);
          handleOpenModal(post)
-      }} className="ViewButton">View </Button>
+      }} className="ViewButton">{t("view")} </Button>
 </div>
 
     

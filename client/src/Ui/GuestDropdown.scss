@@ -1,143 +1,215 @@
-@mixin flexPoition(){
+
+@mixin flexPosition {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.profileGuestContainer{
-    width: 290px;
-    background-color: var(--card-bg);
-   @include flexPoition();
-    flex-direction: column;
-    position: fixed;
-    right: 15px;
-    border-radius: 15px;
-    top: 100px;
-    right: -290px;
-    transition: all 0.3s ease;
-    z-index: 10;
+.profileGuestContainer {
+  width: 320px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 22px 0 0 22px;
+  padding: 18px;
+  box-shadow: -12px 15px 40px rgba(0, 0, 0, 0.12);
+  position: fixed;
+  top: 100px;
+  right: -320px;
+  z-index: 100;
+  transition: right 0.35s ease;
+  font-family: "Inter", sans-serif;
 
-      .toggleBtn{
-     border: none;
+  &.active {
+    right: 0;
+  }
+
+  .toggleBtn {
     position: absolute;
-    left: -23px;
+    left: -25px;
     top: 45px;
-    cursor: pointer;
+    width: 27px;
+    height: 44px;
+    border: 1px solid var(--border-color);
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    background: var(--card-bg);
     color: var(--text-color);
-    border-top-left-radius: 5px;
-    border-bottom-left-radius: 5px;
-    background-color: var(--card-bg);
-
-    }
-    &.active{
-right: 0;
-    }
-.profile-header {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 20px;
-    border-bottom: 1px solid var(--border-color);
-.guest-avatar {
-      width: 50px;
-    height: 50px;
-  @include flexPoition();
-    border-radius: 50%;
-    background: #eef4ff;
-    border: 2px solid #dbeafe;
-
-    svg {
-        width: 34px;
-        height: 34px;
-        color: #2563eb;
-    }
-    .user-info {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-
-    h3 {
-        margin: 0;
-        font-size: 18px;
-        font-weight: 600;
-        color: var(--text-color);
-    }
-
-    span {
-        font-size: 14px;
-        color: var(--text-secondary);
-    }
-}
-}
-}
-.profile-menu {
-    display: flex;
-    flex-direction: column;
-    padding: 10px 0;
-    .menu-item{
-    display: flex;
-    width: 100%;
-    align-items: center;
-    gap: 15px;
-    padding: 14px 20px;
+    @include flexPosition();
     cursor: pointer;
-    transition: .3s;
-    border-radius: 12px;
-    svg:first-child {
-        width: 22px;
-        height: 22px;
-        color: var(--text-secondary);
-    }
-
-    span {
-        flex: 1;
-        font-size: 16px;
-        color: var(--text-color);
-    }
-
-    svg:last-child {
-        width: 18px;
-        height: 18px;
-        color: #999;
-    }
+    transition: 0.25s ease;
 
     &:hover {
-        background: var(--hover-bg);
-        svg {
-            color: #2563eb;
-        }
-        span {
-            color: #2563eb;
-        }
+      color: #C49A55;
     }
-        .flags{
-        border:none;
-@include flexPoition();
-        border-radius:20px;
-        cursor:pointer;
+
+    svg {
+      width: 19px;
+      height: 19px;
+    }
+  }
+
+  .profile-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 5px 22px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .guest-avatar {
+    width: 62px;
+    height: 62px;
+    min-width: 62px;
+    border-radius: 50%;
+    background: rgba(196, 154, 85, 0.13);
+    border: 2px solid #C49A55;
+    @include flexPosition();
+
+    svg {
+      width: 30px;
+      height: 30px;
+      color: #C49A55;
+      stroke-width: 1.7;
+    }
+  }
+
+  .user-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-color);
+    }
+
+    span {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+  }
+
+  .profile-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 17px;
+
+    .menu-item {
+      min-height: 49px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 0 13px;
+      border-radius: 13px;
+      cursor: pointer;
+      color: var(--text-color);
+      transition: all 0.25s ease;
+
+      > svg {
+        width: 20px;
+        height: 20px;
+        min-width: 20px;
+        color: var(--text-secondary);
+        stroke-width: 1.8;
+        transition: color 0.25s ease;
+      }
+
+      > span,
+      > a {
+        flex: 1;
+        min-width: 0;
+        font-size: 14px;
+      }
+
+      .Link {
+        color: var(--text-color);
+        text-decoration: none;
+      }
+
+      &:hover {
+        background: var(--hover-bg);
+
+        > svg {
+          color: #C49A55;
+        }
+
+        > span,
+        > a {
+          color: #C49A55;
+        }
+      }
+
+      .flags {
         width: 30px;
         height: 30px;
-        img{
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+        min-width: 30px;
+        padding: 2px;
+        border: 1px solid var(--border-color);
+        border-radius: 50%;
+        background: transparent;
+        @include flexPosition();
+        cursor: pointer;
+        transition: 0.25s ease;
+
+        &:hover {
+          transform: scale(1.12);
+          border-color: #C49A55;
         }
 
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          border-radius: 50%;
+        }
+      }
+
+      &.light_dark_theme {
+        cursor: default;
+
+        &:hover {
+          background: transparent;
+        }
+
+        .themeBtn {
+          border: none;
+          padding: 10px 17px;
+          border-radius: 20px;
+          font-size: 13px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.25s ease;
+
+          &.dark {
+            background: #252525;
+            color: #e6e8e7;
+          }
+
+          &.light {
+            background: #e8f7ef;
+            color: #183D35;
+          }
+
+          &:hover {
+            transform: translateY(-2px);
+          }
+        }
+      }
     }
-    .loginBtn{
-        width: 100%;
-        height: 100%;
-        cursor: pointer;
-        border: none;
-        outline: none;
-        background: none;
-    }
-    .Link{
-        color: var(--text-secondary);
-        text-decoration: none;
-    }
-}
-}
+  }
 }
 
-
+@media (max-width: 480px) {
+  .profileGuestContainer {
+    width: 300px;
+    right: -300px;
+    top: 85px;
+    padding: 16px;
+  }
+}

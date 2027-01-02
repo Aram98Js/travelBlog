@@ -617,6 +617,12 @@
       "footer": "© Putevye Zametki",
       "footerCaption": "Путешествуй с вдохновением"
     }
-  }
+  },
   
+  "welcomeBack": "С возвращением",
+  "createYourAccount": "Создайте свой аккаунт",
+  "menu": "МЕНЮ",
+  "preferences": "ПРЕДПОЧТЕНИЯ",
+  "sendComment":"Отправить комментарии",
+  "view":"Посмотреть"
 }

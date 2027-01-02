@@ -181,7 +181,7 @@ window.dispatchEvent(new Event("userLogin"));
       <div className="auth-card">
 
         <div className="auth-form-heading">
-          <span className="auth-eyebrow">WELCOME BACK</span>
+          <span className="auth-eyebrow">{t("welcomeBack")}</span>
 
           <h2>{t("userLoginHeader")}</h2>
 

@@ -622,6 +622,11 @@
       "footer": "© Putevye Zametki",
       "footerCaption": "Ճանապարհորդիր ոգեշնչված"
     }
-  }
-
+  },
+ "welcomeBack": "Բարի վերադարձ",
+  "createYourAccount": "Ստեղծեք ձեր հաշիվը",
+   "menu": "ՄԵՆՅՈՒ",
+  "preferences": "ՆԱԽԸՆՏՐՈՒԹՅՈՒՆՆԵՐ",
+    "sendComment":"Ուղարկել Մեկնաբանություն",
+  "view":"Դիտել"
 }

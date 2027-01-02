@@ -617,7 +617,16 @@
       "footer": "© Putevye Zametki",
       "footerCaption": "Travel with inspiration"
     }
-  }
+  },
+  
+  "welcomeBack": "Welcome Back",
+  "createYourAccount": "Create Your Account",
+
+  "menu": "MENU",
+  "preferences": "PREFERENCES",
+   "sendComment":"Send Comment",
+  "view":"View"
+
 
 }
 

@@ -83,7 +83,7 @@ href: "/relax"
     })
   }
   return (
-    <footer className="footer"  >
+    <footer>
 
       <div className="footer-container">
 
